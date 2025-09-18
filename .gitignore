@@ -60,3 +60,4 @@ temp_*
 # Status files
 status/environment.json
 status/dependencies.json
+status/google_drive.json

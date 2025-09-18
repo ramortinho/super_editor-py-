@@ -78,9 +78,9 @@ def main():
                        help="Lista etapas disponíveis")
     parser.add_argument("--install", action="store_true",
                        help="Executa instalação de dependências")
-    parser.add_argument("--model", type=str, default="base",
+    parser.add_argument("--model", type=str, default="large-v3",
                        choices=["tiny", "base", "small", "medium", "large", "large-v2", "large-v3"],
-                       help="Modelo Whisper para transcrição (padrão: base)")
+                       help="Modelo Whisper para transcrição (padrão: large-v3)")
     parser.add_argument("--mode", type=str, default="concat",
                        choices=["concat", "crossfade-simples", "audio-v-fade", "audio-crossfade"],
                        help="Modo de execução da etapa 7 (padrão: concat)")

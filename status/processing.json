@@ -1,0 +1,38 @@
+{
+  "turbo_processing_available": true,
+  "turbo_processing_implemented": true,
+  "turbo_processing_data": {
+    "output_path": "workspace\\outputs\\1758166108_merged_videos_audio_crossfade.mp4",
+    "status": "completed",
+    "processing_time": 45.537293672561646,
+    "file_size": 3313259170,
+    "videos_processed": 10,
+    "videos_dropped": 0,
+    "error": null
+  },
+  "turbo_processing_summary": {
+    "total_videos": 1,
+    "successful_processings": 1,
+    "failed_processings": 0,
+    "total_processing_time": 14.784592628479004,
+    "total_output_size": 0,
+    "quality_score": 1.0
+  },
+  "turbo_same_resolution_available": true,
+  "turbo_same_resolution_implemented": true,
+  "turbo_optimized_result": {
+    "output_path": "workspace\\outputs\\turbo_optimized\\turbo_optimized.mp4",
+    "status": "completed",
+    "processing_time": 0.6081488132476807,
+    "file_size": 866595758,
+    "error": null
+  },
+  "last_updated": "2025-09-18T00:29:14.888241",
+  "teaser_available": true,
+  "teaser_implemented": true,
+  "teaser_generated": true,
+  "teaser_error": "Falha na geração do teaser",
+  "teaser_path": "workspace\\outputs\\teaser_final.mp4",
+  "teaser_duration": 75.0,
+  "teaser_size": 34987689
+}

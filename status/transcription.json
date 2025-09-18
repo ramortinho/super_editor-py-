@@ -1,0 +1,3588 @@
+{
+  "text_alignment_available": true,
+  "last_updated": "2025-09-17T21:15:07.947438",
+  "text_alignment_implemented": true,
+  "text_aligned": true,
+  "transcription_data": {
+    "GX016384.MP4": {
+      "text": "Bom dia Maria  Bom dia, eu te amo  Eu também te amo  Bom dia galera  Olha que loucura  O bicho tá pegando aqui, viu?  Tá frio  Vou fechar aqui  Porque a fumacinha aqui tá brava",
+      "segments": [
+        {
+          "start": 1.8399999999999932,
+          "end": 3.16,
+          "text": "Bom dia Maria",
+          "words": [
+            {
+              "start": 1.8399999999999932,
+              "end": 2.52,
+              "word": " Bom",
+              "probability": 0.8599164485931396
+            },
+            {
+              "start": 2.52,
+              "end": 2.84,
+              "word": " dia",
+              "probability": 0.9828141927719116
+            },
+            {
+              "start": 2.84,
+              "end": 3.16,
+              "word": " Maria",
+              "probability": 0.7990448474884033
+            }
+          ]
+        },
+        {
+          "start": 3.16,
+          "end": 5.12,
+          "text": "Bom dia, eu te amo",
+          "words": [
+            {
+              "start": 3.16,
+              "end": 4.18,
+              "word": " Bom",
+              "probability": 0.25872209668159485
+            },
+            {
+              "start": 4.18,
+              "end": 4.5,
+              "word": " dia",
+              "probability": 0.9856167435646057
+            },
+            {
+              "start": 4.5,
+              "end": 4.58,
+              "word": ",",
+              "probability": 0.4101439118385315
+            },
+            {
+              "start": 4.58,
+              "end": 4.68,
+              "word": " eu",
+              "probability": 0.6218425631523132
+            },
+            {
+              "start": 4.68,
+              "end": 4.68,
+              "word": " te",
+              "probability": 0.9918698072433472
+            },
+            {
+              "start": 4.68,
+              "end": 5.12,
+              "word": " amo",
+              "probability": 0.9961773157119751
+            }
+          ]
+        },
+        {
+          "start": 5.12,
+          "end": 6.6,
+          "text": "Eu também te amo",
+          "words": [
+            {
+              "start": 5.12,
+              "end": 5.64,
+              "word": " Eu",
+              "probability": 0.5570808053016663
+            },
+            {
+              "start": 5.64,
+              "end": 5.96,
+              "word": " também",
+              "probability": 0.9774280190467834
+            },
+            {
+              "start": 5.96,
+              "end": 6.16,
+              "word": " te",
+              "probability": 0.9952227473258972
+            },
+            {
+              "start": 6.16,
+              "end": 6.6,
+              "word": " amo",
+              "probability": 0.9983865022659302
+            }
+          ]
+        },
+        {
+          "start": 27.219999999999985,
+          "end": 28.92,
+          "text": "Bom dia galera",
+          "words": [
+            {
+              "start": 27.219999999999985,
+              "end": 27.89999999999999,
+              "word": " Bom",
+              "probability": 0.957891583442688
+            },
+            {
+              "start": 27.89999999999999,
+              "end": 28.58,
+              "word": " dia",
+              "probability": 0.9982484579086304
+            },
+            {
+              "start": 28.58,
+              "end": 28.92,
+              "word": " galera",
+              "probability": 0.8755017518997192
+            }
+          ]
+        },
+        {
+          "start": 28.92,
+          "end": 30.72,
+          "text": "Olha que loucura",
+          "words": [
+            {
+              "start": 28.92,
+              "end": 29.06,
+              "word": " Olha",
+              "probability": 0.08079948276281357
+            },
+            {
+              "start": 29.06,
+              "end": 29.88,
+              "word": " que",
+              "probability": 0.5859626531600952
+            },
+            {
+              "start": 29.88,
+              "end": 30.72,
+              "word": " loucura",
+              "probability": 0.9977811376253763
+            }
+          ]
+        },
+        {
+          "start": 36.879999999999995,
+          "end": 39.5,
+          "text": "O bicho tá pegando aqui, viu?",
+          "words": [
+            {
+              "start": 36.879999999999995,
+              "end": 37.66,
+              "word": " O",
+              "probability": 0.17708580195903778
+            },
+            {
+              "start": 37.66,
+              "end": 38.44,
+              "word": " bicho",
+              "probability": 0.8527450859546661
+            },
+            {
+              "start": 38.44,
+              "end": 38.58,
+              "word": " tá",
+              "probability": 0.32337433099746704
+            },
+            {
+              "start": 38.58,
+              "end": 39.0,
+              "word": " pegando",
+              "probability": 0.9827434718608856
+            },
+            {
+              "start": 39.0,
+              "end": 39.24,
+              "word": " aqui",
+              "probability": 0.9370622038841248
+            },
+            {
+              "start": 39.24,
+              "end": 39.34,
+              "word": ",",
+              "probability": 0.5211586356163025
+            },
+            {
+              "start": 39.34,
+              "end": 39.5,
+              "word": " viu?",
+              "probability": 0.4439067542552948
+            }
+          ]
+        },
+        {
+          "start": 39.6,
+          "end": 40.64,
+          "text": "Tá frio",
+          "words": [
+            {
+              "start": 39.6,
+              "end": 40.1,
+              "word": " Tá",
+              "probability": 0.167702779173851
+            },
+            {
+              "start": 40.1,
+              "end": 40.64,
+              "word": " frio",
+              "probability": 0.7027043551206589
+            }
+          ]
+        },
+        {
+          "start": 44.08,
+          "end": 45.9,
+          "text": "Vou fechar aqui",
+          "words": [
+            {
+              "start": 44.08,
+              "end": 44.86,
+              "word": " Vou",
+              "probability": 0.5656452775001526
+            },
+            {
+              "start": 44.86,
+              "end": 45.64,
+              "word": " fechar",
+              "probability": 0.996721625328064
+            },
+            {
+              "start": 45.64,
+              "end": 45.9,
+              "word": " aqui",
+              "probability": 0.9902527332305908
+            }
+          ]
+        },
+        {
+          "start": 45.9,
+          "end": 48.08,
+          "text": "Porque a fumacinha aqui tá brava",
+          "words": [
+            {
+              "start": 45.9,
+              "end": 46.44,
+              "word": " Porque",
+              "probability": 0.05067168548703194
+            },
+            {
+              "start": 46.44,
+              "end": 46.8,
+              "word": " a",
+              "probability": 0.9376105070114136
+            },
+            {
+              "start": 46.8,
+              "end": 47.42,
+              "word": " fumacinha",
+              "probability": 0.9739213784535726
+            },
+            {
+              "start": 47.42,
+              "end": 47.58,
+              "word": " aqui",
+              "probability": 0.9133926630020142
+            },
+            {
+              "start": 47.58,
+              "end": 47.72,
+              "word": " tá",
+              "probability": 0.9114128351211548
+            },
+            {
+              "start": 47.72,
+              "end": 48.08,
+              "word": " brava",
+              "probability": 0.741051435470581
+            }
+          ]
+        }
+      ],
+      "language": "pt",
+      "confidence": 1,
+      "status": "completed",
+      "word_count": 35,
+      "duration": 48.08,
+      "error": null,
+      "processing_time": 58.39388108253479
+    },
+    "GX016385.MP4": {
+      "text": "O que é isso?",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 22.88,
+          "text": "O que é isso?",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.16,
+              "word": " O",
+              "probability": 0.053649578243494034
+            },
+            {
+              "start": 0.16,
+              "end": 0.18,
+              "word": " que",
+              "probability": 0.5005918741226196
+            },
+            {
+              "start": 0.18,
+              "end": 0.46,
+              "word": " é",
+              "probability": 0.4591405391693115
+            },
+            {
+              "start": 0.46,
+              "end": 22.88,
+              "word": " isso?",
+              "probability": 0.5690979361534119
+            }
+          ]
+        }
+      ],
+      "language": "pt",
+      "confidence": 1,
+      "status": "completed",
+      "word_count": 4,
+      "duration": 22.88,
+      "error": null,
+      "processing_time": 29.82764482498169
+    },
+    "GX016386.MP4": {
+      "text": "E aí  E aí  E aí  E aí  E aí  e você vai encontrar bolinho de gelo",
+      "segments": [
+        {
+          "start": 2.18,
+          "end": 3.58,
+          "text": "E aí",
+          "words": [
+            {
+              "start": 2.18,
+              "end": 3.58,
+              "word": " E",
+              "probability": 0.008141863159835339
+            },
+            {
+              "start": 3.58,
+              "end": 3.58,
+              "word": " aí",
+              "probability": 0.785072922706604
+            }
+          ]
+        },
+        {
+          "start": 3.58,
+          "end": 7.02,
+          "text": "E aí",
+          "words": [
+            {
+              "start": 3.58,
+              "end": 5.7,
+              "word": " E",
+              "probability": 0.8208280801773071
+            },
+            {
+              "start": 5.7,
+              "end": 7.02,
+              "word": " aí",
+              "probability": 0.9645007252693176
+            }
+          ]
+        },
+        {
+          "start": 12.719999999999999,
+          "end": 14.12,
+          "text": "E aí",
+          "words": [
+            {
+              "start": 12.719999999999999,
+              "end": 14.12,
+              "word": " E",
+              "probability": 0.8701056838035583
+            },
+            {
+              "start": 14.12,
+              "end": 14.12,
+              "word": " aí",
+              "probability": 0.9561551213264465
+            }
+          ]
+        },
+        {
+          "start": 14.12,
+          "end": 16.3,
+          "text": "E aí",
+          "words": [
+            {
+              "start": 14.12,
+              "end": 15.86,
+              "word": " E",
+              "probability": 0.7806927561759949
+            },
+            {
+              "start": 15.86,
+              "end": 16.3,
+              "word": " aí",
+              "probability": 0.9321602582931519
+            }
+          ]
+        },
+        {
+          "start": 16.3,
+          "end": 19.5,
+          "text": "E aí",
+          "words": [
+            {
+              "start": 16.3,
+              "end": 17.16,
+              "word": " E",
+              "probability": 0.686549961566925
+            },
+            {
+              "start": 17.16,
+              "end": 19.5,
+              "word": " aí",
+              "probability": 0.8923347592353821
+            }
+          ]
+        },
+        {
+          "start": 22.380000000000003,
+          "end": 25.7,
+          "text": "e você vai encontrar bolinho de gelo",
+          "words": [
+            {
+              "start": 22.380000000000003,
+              "end": 23.78,
+              "word": " e",
+              "probability": 0.10743788629770279
+            },
+            {
+              "start": 23.78,
+              "end": 24.18,
+              "word": " você",
+              "probability": 0.2811064124107361
+            },
+            {
+              "start": 24.18,
+              "end": 24.34,
+              "word": " vai",
+              "probability": 0.987381637096405
+            },
+            {
+              "start": 24.34,
+              "end": 24.6,
+              "word": " encontrar",
+              "probability": 0.9969563484191895
+            },
+            {
+              "start": 24.6,
+              "end": 25.1,
+              "word": " bolinho",
+              "probability": 0.6742783635854721
+            },
+            {
+              "start": 25.1,
+              "end": 25.26,
+              "word": " de",
+              "probability": 0.9951325058937073
+            },
+            {
+              "start": 25.26,
+              "end": 25.7,
+              "word": " gelo",
+              "probability": 0.990151584148407
+            }
+          ]
+        }
+      ],
+      "language": "pt",
+      "confidence": 1,
+      "status": "completed",
+      "word_count": 17,
+      "duration": 25.7,
+      "error": null,
+      "processing_time": 35.23145151138306
+    },
+    "GX016387.MP4": {
+      "text": "Bom dia amor!  Bom dia!  Bom dia!  Passou o frio bem?  Bom dia!  Você sobreviveu amor?  Fiquei até preocupado com você  com aquele frio  Ah é criança  aquele frio não aguenta não  É cara  Sobreviveu, sobreviveu e você?  Deixei  Ó deixando tudo arrumadinho  Conseguiu tomar banho?  Deixei o pensão lá  Tirei os outros sapatos e joguei ela na cama  É  Fiquei preocupado  Fiquei preocupado  Porque eu mesmo tive que me  cobrir todo e esperar  Acho que deu uma dor de cabeça  Eu não gosto do mar  Eu não gosto do mar",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.56,
+          "text": "Bom dia amor!",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 1.1,
+              "word": " Bom",
+              "probability": 0.45763397216796875
+            },
+            {
+              "start": 1.1,
+              "end": 2.24,
+              "word": " dia",
+              "probability": 0.9862011075019836
+            },
+            {
+              "start": 2.24,
+              "end": 2.56,
+              "word": " amor!",
+              "probability": 0.10626634210348129
+            }
+          ]
+        },
+        {
+          "start": 2.6,
+          "end": 3.14,
+          "text": "Bom dia!",
+          "words": [
+            {
+              "start": 2.6,
+              "end": 2.92,
+              "word": " Bom",
+              "probability": 0.8870872259140015
+            },
+            {
+              "start": 2.92,
+              "end": 3.14,
+              "word": " dia!",
+              "probability": 0.9901285767555237
+            }
+          ]
+        },
+        {
+          "start": 4.14,
+          "end": 5.32,
+          "text": "Bom dia!",
+          "words": [
+            {
+              "start": 4.14,
+              "end": 5.0,
+              "word": " Bom",
+              "probability": 0.6575382351875305
+            },
+            {
+              "start": 5.0,
+              "end": 5.32,
+              "word": " dia!",
+              "probability": 0.9911166429519653
+            }
+          ]
+        },
+        {
+          "start": 6.34,
+          "end": 7.7,
+          "text": "Passou o frio bem?",
+          "words": [
+            {
+              "start": 6.34,
+              "end": 7.2,
+              "word": " Passou",
+              "probability": 0.6757456809282303
+            },
+            {
+              "start": 7.2,
+              "end": 7.34,
+              "word": " o",
+              "probability": 0.6873744130134583
+            },
+            {
+              "start": 7.34,
+              "end": 7.5,
+              "word": " frio",
+              "probability": 0.9950437843799591
+            },
+            {
+              "start": 7.5,
+              "end": 7.7,
+              "word": " bem?",
+              "probability": 0.949701189994812
+            }
+          ]
+        },
+        {
+          "start": 7.72,
+          "end": 8.18,
+          "text": "Bom dia!",
+          "words": [
+            {
+              "start": 7.72,
+              "end": 7.9,
+              "word": " Bom",
+              "probability": 0.8499539494514465
+            },
+            {
+              "start": 7.9,
+              "end": 8.18,
+              "word": " dia!",
+              "probability": 0.994746208190918
+            }
+          ]
+        },
+        {
+          "start": 9.559999999999995,
+          "end": 11.42,
+          "text": "Você sobreviveu amor?",
+          "words": [
+            {
+              "start": 9.559999999999995,
+              "end": 10.419999999999998,
+              "word": " Você",
+              "probability": 0.36893337965011597
+            },
+            {
+              "start": 10.419999999999998,
+              "end": 11.28,
+              "word": " sobreviveu",
+              "probability": 0.9063980281352997
+            },
+            {
+              "start": 11.28,
+              "end": 11.42,
+              "word": " amor?",
+              "probability": 0.4243756830692291
+            }
+          ]
+        },
+        {
+          "start": 11.48,
+          "end": 12.96,
+          "text": "Fiquei até preocupado com você",
+          "words": [
+            {
+              "start": 11.48,
+              "end": 11.78,
+              "word": " Fiquei",
+              "probability": 0.8306646545728048
+            },
+            {
+              "start": 11.78,
+              "end": 11.92,
+              "word": " até",
+              "probability": 0.849815845489502
+            },
+            {
+              "start": 11.92,
+              "end": 12.48,
+              "word": " preocupado",
+              "probability": 0.9088701903820038
+            },
+            {
+              "start": 12.48,
+              "end": 12.64,
+              "word": " com",
+              "probability": 0.9845908880233765
+            },
+            {
+              "start": 12.64,
+              "end": 12.96,
+              "word": " você",
+              "probability": 0.9955587387084961
+            }
+          ]
+        },
+        {
+          "start": 14.0,
+          "end": 15.38,
+          "text": "com aquele frio",
+          "words": [
+            {
+              "start": 13.989999999999998,
+              "end": 14.42,
+              "word": " com",
+              "probability": 0.13264453411102295
+            },
+            {
+              "start": 14.42,
+              "end": 14.68,
+              "word": " aquele",
+              "probability": 0.9824589490890503
+            },
+            {
+              "start": 14.68,
+              "end": 15.38,
+              "word": " frio",
+              "probability": 0.9972146451473236
+            }
+          ]
+        },
+        {
+          "start": 15.38,
+          "end": 17.5,
+          "text": "Ah é criança",
+          "words": [
+            {
+              "start": 15.38,
+              "end": 15.98,
+              "word": " Ah",
+              "probability": 0.0033866344019770622
+            },
+            {
+              "start": 15.98,
+              "end": 17.14,
+              "word": " é",
+              "probability": 0.5210142731666565
+            },
+            {
+              "start": 17.14,
+              "end": 17.5,
+              "word": " criança",
+              "probability": 0.7460740804672241
+            }
+          ]
+        },
+        {
+          "start": 17.5,
+          "end": 19.62,
+          "text": "aquele frio não aguenta não",
+          "words": [
+            {
+              "start": 17.5,
+              "end": 18.06,
+              "word": " aquele",
+              "probability": 0.08129251003265381
+            },
+            {
+              "start": 18.06,
+              "end": 18.64,
+              "word": " frio",
+              "probability": 0.9543125927448273
+            },
+            {
+              "start": 18.64,
+              "end": 18.84,
+              "word": " não",
+              "probability": 0.6051956415176392
+            },
+            {
+              "start": 18.84,
+              "end": 19.32,
+              "word": " aguenta",
+              "probability": 0.7412088513374329
+            },
+            {
+              "start": 19.32,
+              "end": 19.62,
+              "word": " não",
+              "probability": 0.9034610390663147
+            }
+          ]
+        },
+        {
+          "start": 19.62,
+          "end": 20.6,
+          "text": "É cara",
+          "words": [
+            {
+              "start": 19.62,
+              "end": 20.2,
+              "word": " É",
+              "probability": 0.1329924762248993
+            },
+            {
+              "start": 20.2,
+              "end": 20.6,
+              "word": " cara",
+              "probability": 0.3466651141643524
+            }
+          ]
+        },
+        {
+          "start": 20.6,
+          "end": 22.8,
+          "text": "Sobreviveu, sobreviveu e você?",
+          "words": [
+            {
+              "start": 20.6,
+              "end": 21.96,
+              "word": " Sobreviveu",
+              "probability": 0.833947342634201
+            },
+            {
+              "start": 21.96,
+              "end": 21.96,
+              "word": ",",
+              "probability": 0.576196014881134
+            },
+            {
+              "start": 21.96,
+              "end": 22.58,
+              "word": " sobreviveu",
+              "probability": 0.9528404027223587
+            },
+            {
+              "start": 22.58,
+              "end": 22.64,
+              "word": " e",
+              "probability": 0.2863553464412689
+            },
+            {
+              "start": 22.64,
+              "end": 22.8,
+              "word": " você?",
+              "probability": 0.9860657453536987
+            }
+          ]
+        },
+        {
+          "start": 23.28,
+          "end": 23.94,
+          "text": "Deixei",
+          "words": [
+            {
+              "start": 23.28,
+              "end": 23.94,
+              "word": " Deixei",
+              "probability": 0.7295022706190745
+            }
+          ]
+        },
+        {
+          "start": 23.94,
+          "end": 26.74,
+          "text": "Ó deixando tudo arrumadinho",
+          "words": [
+            {
+              "start": 23.94,
+              "end": 24.7,
+              "word": " Ó",
+              "probability": 0.0006648170528933406
+            },
+            {
+              "start": 24.7,
+              "end": 25.84,
+              "word": " deixando",
+              "probability": 0.44658080488443375
+            },
+            {
+              "start": 25.84,
+              "end": 26.0,
+              "word": " tudo",
+              "probability": 0.9861299395561218
+            },
+            {
+              "start": 26.0,
+              "end": 26.74,
+              "word": " arrumadinho",
+              "probability": 0.9566007107496262
+            }
+          ]
+        },
+        {
+          "start": 26.74,
+          "end": 27.84,
+          "text": "Conseguiu tomar banho?",
+          "words": [
+            {
+              "start": 26.74,
+              "end": 27.22,
+              "word": " Conseguiu",
+              "probability": 0.6500601520140966
+            },
+            {
+              "start": 27.22,
+              "end": 27.38,
+              "word": " tomar",
+              "probability": 0.9753236174583435
+            },
+            {
+              "start": 27.38,
+              "end": 27.84,
+              "word": " banho?",
+              "probability": 0.9415997862815857
+            }
+          ]
+        },
+        {
+          "start": 27.96,
+          "end": 29.46,
+          "text": "Deixei o pensão lá",
+          "words": [
+            {
+              "start": 27.96,
+              "end": 28.52,
+              "word": " Deixei",
+              "probability": 0.8094340761502584
+            },
+            {
+              "start": 28.52,
+              "end": 28.56,
+              "word": " o",
+              "probability": 0.30520734190940857
+            },
+            {
+              "start": 28.56,
+              "end": 29.14,
+              "word": " pensão",
+              "probability": 0.61638343334198
+            },
+            {
+              "start": 29.14,
+              "end": 29.46,
+              "word": " lá",
+              "probability": 0.4831713140010834
+            }
+          ]
+        },
+        {
+          "start": 40.06,
+          "end": 42.64,
+          "text": "Tirei os outros sapatos e joguei ela na cama",
+          "words": [
+            {
+              "start": 40.06,
+              "end": 40.66,
+              "word": " Tirei",
+              "probability": 0.42349931388162076
+            },
+            {
+              "start": 40.66,
+              "end": 40.82,
+              "word": " os",
+              "probability": 0.7673042416572571
+            },
+            {
+              "start": 40.82,
+              "end": 41.0,
+              "word": " outros",
+              "probability": 0.7119643092155457
+            },
+            {
+              "start": 41.0,
+              "end": 41.46,
+              "word": " sapatos",
+              "probability": 0.9842053949832916
+            },
+            {
+              "start": 41.46,
+              "end": 41.58,
+              "word": " e",
+              "probability": 0.6274678111076355
+            },
+            {
+              "start": 41.58,
+              "end": 41.8,
+              "word": " joguei",
+              "probability": 0.9525559147198995
+            },
+            {
+              "start": 41.8,
+              "end": 41.9,
+              "word": " ela",
+              "probability": 0.5088300704956055
+            },
+            {
+              "start": 41.9,
+              "end": 42.06,
+              "word": " na",
+              "probability": 0.9747273921966553
+            },
+            {
+              "start": 42.06,
+              "end": 42.64,
+              "word": " cama",
+              "probability": 0.9991961121559143
+            }
+          ]
+        },
+        {
+          "start": 42.64,
+          "end": 43.22,
+          "text": "É",
+          "words": [
+            {
+              "start": 42.64,
+              "end": 43.22,
+              "word": " É",
+              "probability": 0.07298419624567032
+            }
+          ]
+        },
+        {
+          "start": 43.22,
+          "end": 44.84,
+          "text": "Fiquei preocupado",
+          "words": [
+            {
+              "start": 43.22,
+              "end": 44.36,
+              "word": " Fiquei",
+              "probability": 0.667579069112738
+            },
+            {
+              "start": 44.36,
+              "end": 44.84,
+              "word": " preocupado",
+              "probability": 0.9800114631652832
+            }
+          ]
+        },
+        {
+          "start": 44.84,
+          "end": 47.28,
+          "text": "Fiquei preocupado",
+          "words": [
+            {
+              "start": 44.84,
+              "end": 45.24,
+              "word": " Fiquei",
+              "probability": 0.6623189714737236
+            },
+            {
+              "start": 45.24,
+              "end": 47.28,
+              "word": " preocupado",
+              "probability": 0.9459652602672577
+            }
+          ]
+        },
+        {
+          "start": 47.28,
+          "end": 50.02,
+          "text": "Porque eu mesmo tive que me",
+          "words": [
+            {
+              "start": 47.28,
+              "end": 47.76,
+              "word": " Porque",
+              "probability": 0.5051729679107666
+            },
+            {
+              "start": 47.76,
+              "end": 48.36,
+              "word": " eu",
+              "probability": 0.9780005216598511
+            },
+            {
+              "start": 48.36,
+              "end": 48.64,
+              "word": " mesmo",
+              "probability": 0.825833797454834
+            },
+            {
+              "start": 48.64,
+              "end": 49.48,
+              "word": " tive",
+              "probability": 0.38955458998680115
+            },
+            {
+              "start": 49.48,
+              "end": 49.8,
+              "word": " que",
+              "probability": 0.9616361856460571
+            },
+            {
+              "start": 49.8,
+              "end": 50.02,
+              "word": " me",
+              "probability": 0.9497921466827393
+            }
+          ]
+        },
+        {
+          "start": 50.74,
+          "end": 51.94,
+          "text": "cobrir todo e esperar",
+          "words": [
+            {
+              "start": 50.68,
+              "end": 50.98,
+              "word": " cobrir",
+              "probability": 0.9704555869102478
+            },
+            {
+              "start": 50.98,
+              "end": 51.22,
+              "word": " todo",
+              "probability": 0.5563887357711792
+            },
+            {
+              "start": 51.22,
+              "end": 51.6,
+              "word": " e",
+              "probability": 0.3797319233417511
+            },
+            {
+              "start": 51.6,
+              "end": 51.94,
+              "word": " esperar",
+              "probability": 0.690017580986023
+            }
+          ]
+        },
+        {
+          "start": 51.94,
+          "end": 53.06,
+          "text": "Acho que deu uma dor de cabeça",
+          "words": [
+            {
+              "start": 51.94,
+              "end": 52.0,
+              "word": " Acho",
+              "probability": 0.08924469351768494
+            },
+            {
+              "start": 52.0,
+              "end": 52.24,
+              "word": " que",
+              "probability": 0.9959762692451477
+            },
+            {
+              "start": 52.24,
+              "end": 52.38,
+              "word": " deu",
+              "probability": 0.7933170795440674
+            },
+            {
+              "start": 52.38,
+              "end": 52.5,
+              "word": " uma",
+              "probability": 0.8469278812408447
+            },
+            {
+              "start": 52.5,
+              "end": 52.62,
+              "word": " dor",
+              "probability": 0.8347582221031189
+            },
+            {
+              "start": 52.62,
+              "end": 52.86,
+              "word": " de",
+              "probability": 0.882951021194458
+            },
+            {
+              "start": 52.86,
+              "end": 53.06,
+              "word": " cabeça",
+              "probability": 0.9943329095840454
+            }
+          ]
+        },
+        {
+          "start": 53.06,
+          "end": 55.4,
+          "text": "Eu não gosto do mar",
+          "words": [
+            {
+              "start": 53.06,
+              "end": 53.52,
+              "word": " Eu",
+              "probability": 0.017779668793082237
+            },
+            {
+              "start": 53.52,
+              "end": 54.82,
+              "word": " não",
+              "probability": 0.45839494466781616
+            },
+            {
+              "start": 54.82,
+              "end": 55.0,
+              "word": " gosto",
+              "probability": 0.9077085852622986
+            },
+            {
+              "start": 55.0,
+              "end": 55.22,
+              "word": " do",
+              "probability": 0.7982431054115295
+            },
+            {
+              "start": 55.22,
+              "end": 55.4,
+              "word": " mar",
+              "probability": 0.8402560353279114
+            }
+          ]
+        },
+        {
+          "start": 56.74,
+          "end": 57.1,
+          "text": "Eu não gosto do mar",
+          "words": [
+            {
+              "start": 56.74,
+              "end": 56.74,
+              "word": " Eu",
+              "probability": 0.003452243050560355
+            },
+            {
+              "start": 56.74,
+              "end": 56.74,
+              "word": " não",
+              "probability": 0.14241553843021393
+            },
+            {
+              "start": 56.74,
+              "end": 56.82,
+              "word": " gosto",
+              "probability": 0.009367228485643864
+            },
+            {
+              "start": 56.82,
+              "end": 56.92,
+              "word": " do",
+              "probability": 0.017912641167640686
+            },
+            {
+              "start": 56.92,
+              "end": 57.1,
+              "word": " mar",
+              "probability": 0.008048365823924541
+            }
+          ]
+        }
+      ],
+      "language": "pt",
+      "confidence": 1,
+      "status": "completed",
+      "word_count": 91,
+      "duration": 57.1,
+      "error": null,
+      "processing_time": 131.03697967529297
+    },
+    "GX016388.MP4": {
+      "text": "Por que?  Porque não estou vendo a cara da minha.  Feliz que vai embora hoje.  Fique triste não.  Pois é.  Temporário.  Vamos amor.  Você vai voltar.  Em definitivo.  Fica quietinho.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.8,
+          "text": "Por que?",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.56,
+              "word": " Por",
+              "probability": 0.5515974760055542
+            },
+            {
+              "start": 0.56,
+              "end": 0.8,
+              "word": " que?",
+              "probability": 0.6995800137519836
+            }
+          ]
+        },
+        {
+          "start": 1.4800000000000004,
+          "end": 3.54,
+          "text": "Porque não estou vendo a cara da minha.",
+          "words": [
+            {
+              "start": 1.4800000000000004,
+              "end": 2.08,
+              "word": " Porque",
+              "probability": 0.39234501123428345
+            },
+            {
+              "start": 2.08,
+              "end": 2.2,
+              "word": " não",
+              "probability": 0.25969257950782776
+            },
+            {
+              "start": 2.2,
+              "end": 2.46,
+              "word": " estou",
+              "probability": 0.3549959063529968
+            },
+            {
+              "start": 2.46,
+              "end": 2.76,
+              "word": " vendo",
+              "probability": 0.8599685430526733
+            },
+            {
+              "start": 2.76,
+              "end": 2.92,
+              "word": " a",
+              "probability": 0.9362249374389648
+            },
+            {
+              "start": 2.92,
+              "end": 3.12,
+              "word": " cara",
+              "probability": 0.1415426880121231
+            },
+            {
+              "start": 3.12,
+              "end": 3.36,
+              "word": " da",
+              "probability": 0.10430026054382324
+            },
+            {
+              "start": 3.36,
+              "end": 3.54,
+              "word": " minha.",
+              "probability": 0.32695603370666504
+            }
+          ]
+        },
+        {
+          "start": 4.94,
+          "end": 6.44,
+          "text": "Feliz que vai embora hoje.",
+          "words": [
+            {
+              "start": 4.94,
+              "end": 5.54,
+              "word": " Feliz",
+              "probability": 0.5435961708426476
+            },
+            {
+              "start": 5.54,
+              "end": 5.62,
+              "word": " que",
+              "probability": 0.7999783158302307
+            },
+            {
+              "start": 5.62,
+              "end": 5.76,
+              "word": " vai",
+              "probability": 0.9055441617965698
+            },
+            {
+              "start": 5.76,
+              "end": 6.12,
+              "word": " embora",
+              "probability": 0.9861379265785217
+            },
+            {
+              "start": 6.12,
+              "end": 6.44,
+              "word": " hoje.",
+              "probability": 0.7980722784996033
+            }
+          ]
+        },
+        {
+          "start": 6.76,
+          "end": 7.82,
+          "text": "Fique triste não.",
+          "words": [
+            {
+              "start": 6.76,
+              "end": 7.2,
+              "word": " Fique",
+              "probability": 0.8632598519325256
+            },
+            {
+              "start": 7.2,
+              "end": 7.48,
+              "word": " triste",
+              "probability": 0.9939152598381042
+            },
+            {
+              "start": 7.48,
+              "end": 7.82,
+              "word": " não.",
+              "probability": 0.7970454692840576
+            }
+          ]
+        },
+        {
+          "start": 8.18,
+          "end": 8.56,
+          "text": "Pois é.",
+          "words": [
+            {
+              "start": 8.18,
+              "end": 8.46,
+              "word": " Pois",
+              "probability": 0.7223110198974609
+            },
+            {
+              "start": 8.46,
+              "end": 8.56,
+              "word": " é.",
+              "probability": 0.9900229573249817
+            }
+          ]
+        },
+        {
+          "start": 9.66,
+          "end": 10.26,
+          "text": "Temporário.",
+          "words": [
+            {
+              "start": 9.66,
+              "end": 10.26,
+              "word": " Temporário.",
+              "probability": 0.7005405028661092
+            }
+          ]
+        },
+        {
+          "start": 11.66,
+          "end": 12.58,
+          "text": "Vamos amor.",
+          "words": [
+            {
+              "start": 11.66,
+              "end": 12.26,
+              "word": " Vamos",
+              "probability": 0.981890857219696
+            },
+            {
+              "start": 12.26,
+              "end": 12.58,
+              "word": " amor.",
+              "probability": 0.655215322971344
+            }
+          ]
+        },
+        {
+          "start": 12.84,
+          "end": 13.7,
+          "text": "Você vai voltar.",
+          "words": [
+            {
+              "start": 12.84,
+              "end": 13.1,
+              "word": " Você",
+              "probability": 0.9928147792816162
+            },
+            {
+              "start": 13.1,
+              "end": 13.3,
+              "word": " vai",
+              "probability": 0.9996440410614014
+            },
+            {
+              "start": 13.3,
+              "end": 13.7,
+              "word": " voltar.",
+              "probability": 0.9996647834777832
+            }
+          ]
+        },
+        {
+          "start": 15.060000000000002,
+          "end": 16.26,
+          "text": "Em definitivo.",
+          "words": [
+            {
+              "start": 15.060000000000002,
+              "end": 15.660000000000002,
+              "word": " Em",
+              "probability": 0.7979347109794617
+            },
+            {
+              "start": 15.660000000000002,
+              "end": 16.26,
+              "word": " definitivo.",
+              "probability": 0.9970601499080658
+            }
+          ]
+        },
+        {
+          "start": 16.5,
+          "end": 17.6,
+          "text": "Fica quietinho.",
+          "words": [
+            {
+              "start": 16.5,
+              "end": 17.1,
+              "word": " Fica",
+              "probability": 0.5042780861258507
+            },
+            {
+              "start": 17.1,
+              "end": 17.6,
+              "word": " quietinho.",
+              "probability": 0.776756078004837
+            }
+          ]
+        }
+      ],
+      "language": "pt",
+      "confidence": 1,
+      "status": "completed",
+      "word_count": 30,
+      "duration": 17.6,
+      "error": null,
+      "processing_time": 50.04953455924988
+    },
+    "GX016389.MP4": {
+      "text": "Rapaz, que surpresa! Você vê como as coisas antigamente eram mais glamourosas, né?  Geralmente hoje você chega num hotel cinco estrelas e não tem um glamour como esse aqui.  Vem, meu amor. Vamos.  Ó, tem até a Bíblia aqui, ó. Jeremias. Rapaz, é chique, é chique.  Vem, meu amor. Vamos tomar um cafezinho. Pode ser.",
+      "segments": [
+        {
+          "start": 1.3999999999999995,
+          "end": 6.96,
+          "text": "Rapaz, que surpresa! Você vê como as coisas antigamente eram mais glamourosas, né?",
+          "words": [
+            {
+              "start": 1.3999999999999995,
+              "end": 1.88,
+              "word": " Rapaz",
+              "probability": 0.6686989367008209
+            },
+            {
+              "start": 1.88,
+              "end": 2.18,
+              "word": ",",
+              "probability": 0.510282576084137
+            },
+            {
+              "start": 2.18,
+              "end": 2.44,
+              "word": " que",
+              "probability": 0.960163414478302
+            },
+            {
+              "start": 2.44,
+              "end": 3.12,
+              "word": " surpresa!",
+              "probability": 0.8050609529018402
+            },
+            {
+              "start": 3.7,
+              "end": 4.18,
+              "word": " Você",
+              "probability": 0.8636884093284607
+            },
+            {
+              "start": 4.18,
+              "end": 4.4,
+              "word": " vê",
+              "probability": 0.9408568143844604
+            },
+            {
+              "start": 4.4,
+              "end": 4.58,
+              "word": " como",
+              "probability": 0.9909157156944275
+            },
+            {
+              "start": 4.58,
+              "end": 4.7,
+              "word": " as",
+              "probability": 0.8372794985771179
+            },
+            {
+              "start": 4.7,
+              "end": 4.92,
+              "word": " coisas",
+              "probability": 0.9978016018867493
+            },
+            {
+              "start": 4.92,
+              "end": 5.58,
+              "word": " antigamente",
+              "probability": 0.9955596923828125
+            },
+            {
+              "start": 5.58,
+              "end": 5.8,
+              "word": " eram",
+              "probability": 0.9903145432472229
+            },
+            {
+              "start": 5.8,
+              "end": 6.02,
+              "word": " mais",
+              "probability": 0.9949770569801331
+            },
+            {
+              "start": 6.02,
+              "end": 6.74,
+              "word": " glamourosas",
+              "probability": 0.9272324840227762
+            },
+            {
+              "start": 6.74,
+              "end": 6.82,
+              "word": ",",
+              "probability": 0.8012450933456421
+            },
+            {
+              "start": 6.82,
+              "end": 6.96,
+              "word": " né?",
+              "probability": 0.9855493903160095
+            }
+          ]
+        },
+        {
+          "start": 7.92,
+          "end": 15.1,
+          "text": "Geralmente hoje você chega num hotel cinco estrelas e não tem um glamour como esse aqui.",
+          "words": [
+            {
+              "start": 7.92,
+              "end": 8.4,
+              "word": " Geralmente",
+              "probability": 0.9973280727863312
+            },
+            {
+              "start": 8.4,
+              "end": 8.6,
+              "word": " hoje",
+              "probability": 0.9273918271064758
+            },
+            {
+              "start": 8.6,
+              "end": 8.76,
+              "word": " você",
+              "probability": 0.9890056252479553
+            },
+            {
+              "start": 8.76,
+              "end": 9.04,
+              "word": " chega",
+              "probability": 0.9991089701652527
+            },
+            {
+              "start": 9.04,
+              "end": 9.22,
+              "word": " num",
+              "probability": 0.7634182572364807
+            },
+            {
+              "start": 9.22,
+              "end": 9.5,
+              "word": " hotel",
+              "probability": 0.9979233145713806
+            },
+            {
+              "start": 9.5,
+              "end": 10.08,
+              "word": " cinco",
+              "probability": 0.5501527190208435
+            },
+            {
+              "start": 10.08,
+              "end": 10.88,
+              "word": " estrelas",
+              "probability": 0.999019185702006
+            },
+            {
+              "start": 10.88,
+              "end": 11.0,
+              "word": " e",
+              "probability": 0.720886766910553
+            },
+            {
+              "start": 11.0,
+              "end": 11.24,
+              "word": " não",
+              "probability": 0.9936461448669434
+            },
+            {
+              "start": 11.24,
+              "end": 11.54,
+              "word": " tem",
+              "probability": 0.998887836933136
+            },
+            {
+              "start": 11.54,
+              "end": 11.74,
+              "word": " um",
+              "probability": 0.8414766192436218
+            },
+            {
+              "start": 11.74,
+              "end": 14.04,
+              "word": " glamour",
+              "probability": 0.9982158839702606
+            },
+            {
+              "start": 14.04,
+              "end": 14.46,
+              "word": " como",
+              "probability": 0.9958820343017578
+            },
+            {
+              "start": 14.46,
+              "end": 14.74,
+              "word": " esse",
+              "probability": 0.9849308729171753
+            },
+            {
+              "start": 14.74,
+              "end": 15.1,
+              "word": " aqui.",
+              "probability": 0.9982825517654419
+            }
+          ]
+        },
+        {
+          "start": 18.36,
+          "end": 20.3,
+          "text": "Vem, meu amor. Vamos.",
+          "words": [
+            {
+              "start": 18.36,
+              "end": 18.84,
+              "word": " Vem",
+              "probability": 0.8424268662929535
+            },
+            {
+              "start": 18.84,
+              "end": 19.32,
+              "word": ",",
+              "probability": 0.867203950881958
+            },
+            {
+              "start": 19.32,
+              "end": 19.52,
+              "word": " meu",
+              "probability": 0.9337931871414185
+            },
+            {
+              "start": 19.52,
+              "end": 19.76,
+              "word": " amor.",
+              "probability": 0.9995121955871582
+            },
+            {
+              "start": 19.86,
+              "end": 20.3,
+              "word": " Vamos.",
+              "probability": 0.8912910223007202
+            }
+          ]
+        },
+        {
+          "start": 21.08,
+          "end": 27.88,
+          "text": "Ó, tem até a Bíblia aqui, ó. Jeremias. Rapaz, é chique, é chique.",
+          "words": [
+            {
+              "start": 21.08,
+              "end": 21.28,
+              "word": " Ó",
+              "probability": 0.6096870303153992
+            },
+            {
+              "start": 21.28,
+              "end": 21.42,
+              "word": ",",
+              "probability": 0.9986870884895325
+            },
+            {
+              "start": 21.42,
+              "end": 21.6,
+              "word": " tem",
+              "probability": 0.9997851252555847
+            },
+            {
+              "start": 21.6,
+              "end": 21.76,
+              "word": " até",
+              "probability": 0.9999630451202393
+            },
+            {
+              "start": 21.76,
+              "end": 21.88,
+              "word": " a",
+              "probability": 0.9993346333503723
+            },
+            {
+              "start": 21.88,
+              "end": 22.32,
+              "word": " Bíblia",
+              "probability": 0.9552003741264343
+            },
+            {
+              "start": 22.32,
+              "end": 22.48,
+              "word": " aqui",
+              "probability": 0.9997679591178894
+            },
+            {
+              "start": 22.48,
+              "end": 22.6,
+              "word": ",",
+              "probability": 0.9916930794715881
+            },
+            {
+              "start": 22.6,
+              "end": 22.74,
+              "word": " ó.",
+              "probability": 0.9990548491477966
+            },
+            {
+              "start": 23.94,
+              "end": 24.42,
+              "word": " Jeremias.",
+              "probability": 0.9985265731811523
+            },
+            {
+              "start": 25.28,
+              "end": 25.76,
+              "word": " Rapaz",
+              "probability": 0.9991646409034729
+            },
+            {
+              "start": 25.76,
+              "end": 25.92,
+              "word": ",",
+              "probability": 0.1789684146642685
+            },
+            {
+              "start": 25.92,
+              "end": 26.86,
+              "word": " é",
+              "probability": 0.9838632345199585
+            },
+            {
+              "start": 26.86,
+              "end": 27.32,
+              "word": " chique",
+              "probability": 0.9836761951446533
+            },
+            {
+              "start": 27.32,
+              "end": 27.4,
+              "word": ",",
+              "probability": 0.9274932742118835
+            },
+            {
+              "start": 27.4,
+              "end": 27.56,
+              "word": " é",
+              "probability": 0.9299231767654419
+            },
+            {
+              "start": 27.56,
+              "end": 27.88,
+              "word": " chique.",
+              "probability": 0.988648533821106
+            }
+          ]
+        },
+        {
+          "start": 33.1,
+          "end": 39.08,
+          "text": "Vem, meu amor. Vamos tomar um cafezinho. Pode ser.",
+          "words": [
+            {
+              "start": 33.1,
+              "end": 33.64,
+              "word": " Vem",
+              "probability": 0.0772368274629116
+            },
+            {
+              "start": 33.64,
+              "end": 33.64,
+              "word": ",",
+              "probability": 0.1296616643667221
+            },
+            {
+              "start": 33.64,
+              "end": 33.8,
+              "word": " meu",
+              "probability": 0.9724765419960022
+            },
+            {
+              "start": 33.8,
+              "end": 34.04,
+              "word": " amor.",
+              "probability": 0.9653438329696655
+            },
+            {
+              "start": 35.48,
+              "end": 36.02,
+              "word": " Vamos",
+              "probability": 0.9744737148284912
+            },
+            {
+              "start": 36.02,
+              "end": 36.4,
+              "word": " tomar",
+              "probability": 0.9927456974983215
+            },
+            {
+              "start": 36.4,
+              "end": 36.58,
+              "word": " um",
+              "probability": 0.9917803406715393
+            },
+            {
+              "start": 36.58,
+              "end": 37.26,
+              "word": " cafezinho.",
+              "probability": 0.7861082255840302
+            },
+            {
+              "start": 38.3,
+              "end": 38.84,
+              "word": " Pode",
+              "probability": 0.9870213866233826
+            },
+            {
+              "start": 38.84,
+              "end": 39.08,
+              "word": " ser.",
+              "probability": 0.8999779224395752
+            }
+          ]
+        }
+      ],
+      "language": "pt",
+      "confidence": 1,
+      "status": "completed",
+      "word_count": 55,
+      "duration": 39.08,
+      "error": null,
+      "processing_time": 66.80704355239868
+    },
+    "GX016390.MP4": {
+      "text": "É que lindo essa caminha!  É né rapaz!  Estamos sentindo aqueles tempos áureos  no Brasil  Coisa linda!  Lindo mesmo!  Com essa vista aqui",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.72,
+          "text": "É que lindo essa caminha!",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.56,
+              "word": " É",
+              "probability": 0.0550532229244709
+            },
+            {
+              "start": 0.56,
+              "end": 0.62,
+              "word": " que",
+              "probability": 0.3305998146533966
+            },
+            {
+              "start": 0.62,
+              "end": 0.96,
+              "word": " lindo",
+              "probability": 0.1621561050415039
+            },
+            {
+              "start": 0.96,
+              "end": 1.18,
+              "word": " essa",
+              "probability": 0.8300650715827942
+            },
+            {
+              "start": 1.18,
+              "end": 1.72,
+              "word": " caminha!",
+              "probability": 0.563397541642189
+            }
+          ]
+        },
+        {
+          "start": 1.8,
+          "end": 3.4,
+          "text": "É né rapaz!",
+          "words": [
+            {
+              "start": 1.8,
+              "end": 2.14,
+              "word": " É",
+              "probability": 0.5785424709320068
+            },
+            {
+              "start": 2.14,
+              "end": 2.46,
+              "word": " né",
+              "probability": 0.4320383667945862
+            },
+            {
+              "start": 2.46,
+              "end": 3.4,
+              "word": " rapaz!",
+              "probability": 0.6264350712299347
+            }
+          ]
+        },
+        {
+          "start": 3.46,
+          "end": 5.48,
+          "text": "Estamos sentindo aqueles tempos áureos",
+          "words": [
+            {
+              "start": 3.46,
+              "end": 3.8,
+              "word": " Estamos",
+              "probability": 0.6196308135986328
+            },
+            {
+              "start": 3.8,
+              "end": 4.26,
+              "word": " sentindo",
+              "probability": 0.7775087356567383
+            },
+            {
+              "start": 4.26,
+              "end": 4.42,
+              "word": " aqueles",
+              "probability": 0.9086537957191467
+            },
+            {
+              "start": 4.42,
+              "end": 4.88,
+              "word": " tempos",
+              "probability": 0.9759052991867065
+            },
+            {
+              "start": 4.88,
+              "end": 5.48,
+              "word": " áureos",
+              "probability": 0.9503737688064575
+            }
+          ]
+        },
+        {
+          "start": 5.48,
+          "end": 6.42,
+          "text": "no Brasil",
+          "words": [
+            {
+              "start": 5.48,
+              "end": 5.72,
+              "word": " no",
+              "probability": 0.4628947973251343
+            },
+            {
+              "start": 5.72,
+              "end": 6.42,
+              "word": " Brasil",
+              "probability": 0.9365665316581726
+            }
+          ]
+        },
+        {
+          "start": 7.74,
+          "end": 9.0,
+          "text": "Coisa linda!",
+          "words": [
+            {
+              "start": 7.74,
+              "end": 8.42,
+              "word": " Coisa",
+              "probability": 0.554521132260561
+            },
+            {
+              "start": 8.42,
+              "end": 9.0,
+              "word": " linda!",
+              "probability": 0.8785223364830017
+            }
+          ]
+        },
+        {
+          "start": 9.32,
+          "end": 10.24,
+          "text": "Lindo mesmo!",
+          "words": [
+            {
+              "start": 9.32,
+              "end": 10.0,
+              "word": " Lindo",
+              "probability": 0.4610557109117508
+            },
+            {
+              "start": 10.0,
+              "end": 10.24,
+              "word": " mesmo!",
+              "probability": 0.9080973863601685
+            }
+          ]
+        },
+        {
+          "start": 10.62,
+          "end": 11.98,
+          "text": "Com essa vista aqui",
+          "words": [
+            {
+              "start": 10.62,
+              "end": 11.02,
+              "word": " Com",
+              "probability": 0.3303409814834595
+            },
+            {
+              "start": 11.02,
+              "end": 11.24,
+              "word": " essa",
+              "probability": 0.9037912487983704
+            },
+            {
+              "start": 11.24,
+              "end": 11.68,
+              "word": " vista",
+              "probability": 0.9893131852149963
+            },
+            {
+              "start": 11.68,
+              "end": 11.98,
+              "word": " aqui",
+              "probability": 0.7229151129722595
+            }
+          ]
+        }
+      ],
+      "language": "pt",
+      "confidence": 1,
+      "status": "completed",
+      "word_count": 23,
+      "duration": 11.98,
+      "error": null,
+      "processing_time": 39.51511359214783
+    },
+    "GX016391.MP4": {
+      "text": "A experiência do café é tomar ele sem açúcar, se tomar sem açúcar e tiver bom valeu a pena  Esse aqui está vindo sem açúcar e bom  Olha lá o mozarao carez lá em cima, tá vendo?",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 6.98,
+          "text": "A experiência do café é tomar ele sem açúcar, se tomar sem açúcar e tiver bom valeu a pena",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.92,
+              "word": " A",
+              "probability": 0.471351683139801
+            },
+            {
+              "start": 0.92,
+              "end": 1.38,
+              "word": " experiência",
+              "probability": 0.9107270836830139
+            },
+            {
+              "start": 1.38,
+              "end": 2.02,
+              "word": " do",
+              "probability": 0.9631847143173218
+            },
+            {
+              "start": 2.02,
+              "end": 2.38,
+              "word": " café",
+              "probability": 0.9684455990791321
+            },
+            {
+              "start": 2.38,
+              "end": 2.9,
+              "word": " é",
+              "probability": 0.8837058544158936
+            },
+            {
+              "start": 2.9,
+              "end": 3.22,
+              "word": " tomar",
+              "probability": 0.8445096611976624
+            },
+            {
+              "start": 3.22,
+              "end": 3.4,
+              "word": " ele",
+              "probability": 0.6720793843269348
+            },
+            {
+              "start": 3.4,
+              "end": 3.58,
+              "word": " sem",
+              "probability": 0.982707679271698
+            },
+            {
+              "start": 3.58,
+              "end": 4.02,
+              "word": " açúcar",
+              "probability": 0.9566435217857361
+            },
+            {
+              "start": 4.02,
+              "end": 4.1,
+              "word": ",",
+              "probability": 0.2276080697774887
+            },
+            {
+              "start": 4.1,
+              "end": 4.22,
+              "word": " se",
+              "probability": 0.9470672011375427
+            },
+            {
+              "start": 4.22,
+              "end": 4.72,
+              "word": " tomar",
+              "probability": 0.9175329208374023
+            },
+            {
+              "start": 4.72,
+              "end": 5.0,
+              "word": " sem",
+              "probability": 0.9463446140289307
+            },
+            {
+              "start": 5.0,
+              "end": 5.36,
+              "word": " açúcar",
+              "probability": 0.9715560674667358
+            },
+            {
+              "start": 5.36,
+              "end": 5.48,
+              "word": " e",
+              "probability": 0.48039788007736206
+            },
+            {
+              "start": 5.48,
+              "end": 5.64,
+              "word": " tiver",
+              "probability": 0.41042792797088623
+            },
+            {
+              "start": 5.64,
+              "end": 5.9,
+              "word": " bom",
+              "probability": 0.9751028418540955
+            },
+            {
+              "start": 5.9,
+              "end": 6.76,
+              "word": " valeu",
+              "probability": 0.5462983697652817
+            },
+            {
+              "start": 6.76,
+              "end": 6.8,
+              "word": " a",
+              "probability": 0.9622120261192322
+            },
+            {
+              "start": 6.8,
+              "end": 6.98,
+              "word": " pena",
+              "probability": 0.999930739402771
+            }
+          ]
+        },
+        {
+          "start": 6.98,
+          "end": 14.36,
+          "text": "Esse aqui está vindo sem açúcar e bom",
+          "words": [
+            {
+              "start": 6.98,
+              "end": 7.32,
+              "word": " Esse",
+              "probability": 0.026549378409981728
+            },
+            {
+              "start": 7.32,
+              "end": 7.62,
+              "word": " aqui",
+              "probability": 0.9344819188117981
+            },
+            {
+              "start": 7.62,
+              "end": 8.8,
+              "word": " está",
+              "probability": 0.36285650730133057
+            },
+            {
+              "start": 8.8,
+              "end": 10.6,
+              "word": " vindo",
+              "probability": 0.8735584020614624
+            },
+            {
+              "start": 10.6,
+              "end": 10.9,
+              "word": " sem",
+              "probability": 0.9779359102249146
+            },
+            {
+              "start": 10.9,
+              "end": 11.54,
+              "word": " açúcar",
+              "probability": 0.9903693199157715
+            },
+            {
+              "start": 11.54,
+              "end": 11.74,
+              "word": " e",
+              "probability": 0.6007470488548279
+            },
+            {
+              "start": 11.74,
+              "end": 14.36,
+              "word": " bom",
+              "probability": 0.2562834918498993
+            }
+          ]
+        },
+        {
+          "start": 15.0,
+          "end": 17.72,
+          "text": "Olha lá o mozarao carez lá em cima, tá vendo?",
+          "words": [
+            {
+              "start": 15.0,
+              "end": 15.52,
+              "word": " Olha",
+              "probability": 0.4432656466960907
+            },
+            {
+              "start": 15.52,
+              "end": 15.78,
+              "word": " lá",
+              "probability": 0.8365928530693054
+            },
+            {
+              "start": 15.78,
+              "end": 15.94,
+              "word": " o",
+              "probability": 0.41266244649887085
+            },
+            {
+              "start": 15.94,
+              "end": 16.38,
+              "word": " mozarao",
+              "probability": 0.3687085583806038
+            },
+            {
+              "start": 16.38,
+              "end": 16.7,
+              "word": " carez",
+              "probability": 0.2273634821176529
+            },
+            {
+              "start": 16.7,
+              "end": 16.86,
+              "word": " lá",
+              "probability": 0.9080391526222229
+            },
+            {
+              "start": 16.86,
+              "end": 17.04,
+              "word": " em",
+              "probability": 0.9828674793243408
+            },
+            {
+              "start": 17.04,
+              "end": 17.38,
+              "word": " cima",
+              "probability": 0.9996945858001709
+            },
+            {
+              "start": 17.38,
+              "end": 17.46,
+              "word": ",",
+              "probability": 0.5892025232315063
+            },
+            {
+              "start": 17.46,
+              "end": 17.5,
+              "word": " tá",
+              "probability": 0.4839109480381012
+            },
+            {
+              "start": 17.5,
+              "end": 17.72,
+              "word": " vendo?",
+              "probability": 0.9977211356163025
+            }
+          ]
+        }
+      ],
+      "language": "pt",
+      "confidence": 1,
+      "status": "completed",
+      "word_count": 37,
+      "duration": 17.72,
+      "error": null,
+      "processing_time": 42.96760058403015
+    },
+    "GX016392.MP4": {
+      "text": "Sem açúcar velho, tá ótimo sem açúcar, só um café aqui.  Tá bom?  É o que? Promoção da Stanley aqui? Fazendo propaganda da Stanley?  Olha a vista como é bonita lá fora, tá vendo?  Olha meu casaco, eu não sei o que é.",
+      "segments": [
+        {
+          "start": 1.8199999999999918,
+          "end": 6.78,
+          "text": "Sem açúcar velho, tá ótimo sem açúcar, só um café aqui.",
+          "words": [
+            {
+              "start": 1.8199999999999918,
+              "end": 2.299999999999996,
+              "word": " Sem",
+              "probability": 0.504576563835144
+            },
+            {
+              "start": 2.299999999999996,
+              "end": 2.78,
+              "word": " açúcar",
+              "probability": 0.9158081412315369
+            },
+            {
+              "start": 2.78,
+              "end": 3.2,
+              "word": " velho",
+              "probability": 0.7477104663848877
+            },
+            {
+              "start": 3.2,
+              "end": 3.2,
+              "word": ",",
+              "probability": 0.3039952516555786
+            },
+            {
+              "start": 3.2,
+              "end": 4.06,
+              "word": " tá",
+              "probability": 0.4631403386592865
+            },
+            {
+              "start": 4.06,
+              "end": 4.54,
+              "word": " ótimo",
+              "probability": 0.9897729456424713
+            },
+            {
+              "start": 4.54,
+              "end": 4.7,
+              "word": " sem",
+              "probability": 0.9322808384895325
+            },
+            {
+              "start": 4.7,
+              "end": 5.18,
+              "word": " açúcar",
+              "probability": 0.9904251098632812
+            },
+            {
+              "start": 5.18,
+              "end": 5.28,
+              "word": ",",
+              "probability": 0.28691160678863525
+            },
+            {
+              "start": 5.28,
+              "end": 6.12,
+              "word": " só",
+              "probability": 0.8856759667396545
+            },
+            {
+              "start": 6.12,
+              "end": 6.32,
+              "word": " um",
+              "probability": 0.6970321536064148
+            },
+            {
+              "start": 6.32,
+              "end": 6.54,
+              "word": " café",
+              "probability": 0.9524503350257874
+            },
+            {
+              "start": 6.54,
+              "end": 6.78,
+              "word": " aqui.",
+              "probability": 0.14384311437606812
+            }
+          ]
+        },
+        {
+          "start": 7.1,
+          "end": 7.82,
+          "text": "Tá bom?",
+          "words": [
+            {
+              "start": 7.1,
+              "end": 7.52,
+              "word": " Tá",
+              "probability": 0.4312900900840759
+            },
+            {
+              "start": 7.52,
+              "end": 7.82,
+              "word": " bom?",
+              "probability": 0.9956912398338318
+            }
+          ]
+        },
+        {
+          "start": 9.44,
+          "end": 13.58,
+          "text": "É o que? Promoção da Stanley aqui? Fazendo propaganda da Stanley?",
+          "words": [
+            {
+              "start": 9.44,
+              "end": 9.92,
+              "word": " É",
+              "probability": 0.9261972904205322
+            },
+            {
+              "start": 9.92,
+              "end": 10.04,
+              "word": " o",
+              "probability": 0.966009259223938
+            },
+            {
+              "start": 10.04,
+              "end": 10.16,
+              "word": " que?",
+              "probability": 0.8709036707878113
+            },
+            {
+              "start": 10.2,
+              "end": 10.68,
+              "word": " Promoção",
+              "probability": 0.9838634729385376
+            },
+            {
+              "start": 10.68,
+              "end": 10.8,
+              "word": " da",
+              "probability": 0.9921964406967163
+            },
+            {
+              "start": 10.8,
+              "end": 11.12,
+              "word": " Stanley",
+              "probability": 0.9492721557617188
+            },
+            {
+              "start": 11.12,
+              "end": 11.46,
+              "word": " aqui?",
+              "probability": 0.964784562587738
+            },
+            {
+              "start": 12.02,
+              "end": 12.5,
+              "word": " Fazendo",
+              "probability": 0.9349308609962463
+            },
+            {
+              "start": 12.5,
+              "end": 12.74,
+              "word": " propaganda",
+              "probability": 0.9607412815093994
+            },
+            {
+              "start": 12.74,
+              "end": 13.18,
+              "word": " da",
+              "probability": 0.9200113415718079
+            },
+            {
+              "start": 13.18,
+              "end": 13.58,
+              "word": " Stanley?",
+              "probability": 0.9979928731918335
+            }
+          ]
+        },
+        {
+          "start": 15.24,
+          "end": 17.52,
+          "text": "Olha a vista como é bonita lá fora, tá vendo?",
+          "words": [
+            {
+              "start": 15.24,
+              "end": 15.72,
+              "word": " Olha",
+              "probability": 0.9113032221794128
+            },
+            {
+              "start": 15.72,
+              "end": 15.86,
+              "word": " a",
+              "probability": 0.9520167708396912
+            },
+            {
+              "start": 15.86,
+              "end": 16.1,
+              "word": " vista",
+              "probability": 0.4667864441871643
+            },
+            {
+              "start": 16.1,
+              "end": 16.28,
+              "word": " como",
+              "probability": 0.9196832180023193
+            },
+            {
+              "start": 16.28,
+              "end": 16.38,
+              "word": " é",
+              "probability": 0.99850994348526
+            },
+            {
+              "start": 16.38,
+              "end": 16.72,
+              "word": " bonita",
+              "probability": 0.9938352704048157
+            },
+            {
+              "start": 16.72,
+              "end": 16.84,
+              "word": " lá",
+              "probability": 0.9966310858726501
+            },
+            {
+              "start": 16.84,
+              "end": 17.14,
+              "word": " fora",
+              "probability": 0.9995927214622498
+            },
+            {
+              "start": 17.14,
+              "end": 17.22,
+              "word": ",",
+              "probability": 0.9756719470024109
+            },
+            {
+              "start": 17.22,
+              "end": 17.3,
+              "word": " tá",
+              "probability": 0.9922515749931335
+            },
+            {
+              "start": 17.3,
+              "end": 17.52,
+              "word": " vendo?",
+              "probability": 0.999591052532196
+            }
+          ]
+        },
+        {
+          "start": 23.26,
+          "end": 25.54,
+          "text": "Olha meu casaco, eu não sei o que é.",
+          "words": [
+            {
+              "start": 23.26,
+              "end": 23.74,
+              "word": " Olha",
+              "probability": 0.9092538952827454
+            },
+            {
+              "start": 23.74,
+              "end": 23.96,
+              "word": " meu",
+              "probability": 0.7559051513671875
+            },
+            {
+              "start": 23.96,
+              "end": 24.46,
+              "word": " casaco",
+              "probability": 0.9907409846782684
+            },
+            {
+              "start": 24.46,
+              "end": 24.5,
+              "word": ",",
+              "probability": 0.8549514412879944
+            },
+            {
+              "start": 24.5,
+              "end": 24.6,
+              "word": " eu",
+              "probability": 0.13429856300354004
+            },
+            {
+              "start": 24.6,
+              "end": 24.76,
+              "word": " não",
+              "probability": 0.9290775656700134
+            },
+            {
+              "start": 24.76,
+              "end": 25.04,
+              "word": " sei",
+              "probability": 0.9739763736724854
+            },
+            {
+              "start": 25.04,
+              "end": 25.24,
+              "word": " o",
+              "probability": 0.8310071229934692
+            },
+            {
+              "start": 25.24,
+              "end": 25.34,
+              "word": " que",
+              "probability": 0.9333837032318115
+            },
+            {
+              "start": 25.34,
+              "end": 25.54,
+              "word": " é.",
+              "probability": 0.8628028035163879
+            }
+          ]
+        }
+      ],
+      "language": "pt",
+      "confidence": 1,
+      "status": "completed",
+      "word_count": 43,
+      "duration": 25.54,
+      "error": null,
+      "processing_time": 41.709922313690186
+    },
+    "GX016393.MP4": {
+      "text": "E aí, Leite?  Ave Flóris, Leite.  Olha pra você.  Eu tô bem agitada e glúten.  Pergunta pro pessoal.  A única coisa que eu vi aqui foi leite.  Sem glúten?  Sem lactose.  Ah, é. Sem lactose.  E aí, primo?  E aí, primo?  O que você pegou aí? Um cafezinho preto?  Um leite e um preto.  E o que você pegou, Paulo?  Leite.  Ah, tem ovo então. Dá pra ir tranquilo sem.  E o pãozinho?  Pergunta lá se tem ou sem.  Eu vou comer esse na sala mesmo.  É isso aí.  Eu vou comer esse.  Eu vou comer esse.  Eu vou comer esse.  Eu vou comer esse.",
+      "segments": [
+        {
+          "start": 8.679999999999998,
+          "end": 9.74,
+          "text": "E aí, Leite?",
+          "words": [
+            {
+              "start": 8.679999999999998,
+              "end": 9.12,
+              "word": " E",
+              "probability": 0.4430936872959137
+            },
+            {
+              "start": 9.12,
+              "end": 9.34,
+              "word": " aí",
+              "probability": 0.7140219211578369
+            },
+            {
+              "start": 9.34,
+              "end": 9.36,
+              "word": ",",
+              "probability": 0.3960869312286377
+            },
+            {
+              "start": 9.36,
+              "end": 9.74,
+              "word": " Leite?",
+              "probability": 0.711015984416008
+            }
+          ]
+        },
+        {
+          "start": 10.559999999999997,
+          "end": 12.06,
+          "text": "Ave Flóris, Leite.",
+          "words": [
+            {
+              "start": 10.559999999999997,
+              "end": 10.999999999999998,
+              "word": " Ave",
+              "probability": 0.0880105048418045
+            },
+            {
+              "start": 10.999999999999998,
+              "end": 11.44,
+              "word": " Flóris",
+              "probability": 0.28671539823214215
+            },
+            {
+              "start": 11.44,
+              "end": 11.66,
+              "word": ",",
+              "probability": 0.7676517963409424
+            },
+            {
+              "start": 11.66,
+              "end": 12.06,
+              "word": " Leite.",
+              "probability": 0.8355486989021301
+            }
+          ]
+        },
+        {
+          "start": 12.1,
+          "end": 12.86,
+          "text": "Olha pra você.",
+          "words": [
+            {
+              "start": 12.1,
+              "end": 12.24,
+              "word": " Olha",
+              "probability": 0.8336480855941772
+            },
+            {
+              "start": 12.24,
+              "end": 12.46,
+              "word": " pra",
+              "probability": 0.8239551186561584
+            },
+            {
+              "start": 12.46,
+              "end": 12.86,
+              "word": " você.",
+              "probability": 0.9971469044685364
+            }
+          ]
+        },
+        {
+          "start": 13.3,
+          "end": 14.62,
+          "text": "Eu tô bem agitada e glúten.",
+          "words": [
+            {
+              "start": 13.3,
+              "end": 13.54,
+              "word": " Eu",
+              "probability": 0.12346738576889038
+            },
+            {
+              "start": 13.54,
+              "end": 13.86,
+              "word": " tô",
+              "probability": 0.13330966234207153
+            },
+            {
+              "start": 13.86,
+              "end": 13.96,
+              "word": " bem",
+              "probability": 0.7111974358558655
+            },
+            {
+              "start": 13.96,
+              "end": 14.16,
+              "word": " agitada",
+              "probability": 0.6690601905186971
+            },
+            {
+              "start": 14.16,
+              "end": 14.28,
+              "word": " e",
+              "probability": 0.3069879114627838
+            },
+            {
+              "start": 14.28,
+              "end": 14.62,
+              "word": " glúten.",
+              "probability": 0.8727845748265585
+            }
+          ]
+        },
+        {
+          "start": 15.04,
+          "end": 15.92,
+          "text": "Pergunta pro pessoal.",
+          "words": [
+            {
+              "start": 15.04,
+              "end": 15.48,
+              "word": " Pergunta",
+              "probability": 0.9806382060050964
+            },
+            {
+              "start": 15.48,
+              "end": 15.6,
+              "word": " pro",
+              "probability": 0.4940005838871002
+            },
+            {
+              "start": 15.6,
+              "end": 15.92,
+              "word": " pessoal.",
+              "probability": 0.999808132648468
+            }
+          ]
+        },
+        {
+          "start": 16.24,
+          "end": 20.08,
+          "text": "A única coisa que eu vi aqui foi leite.",
+          "words": [
+            {
+              "start": 16.24,
+              "end": 16.5,
+              "word": " A",
+              "probability": 0.9976363182067871
+            },
+            {
+              "start": 16.5,
+              "end": 16.7,
+              "word": " única",
+              "probability": 0.9997760653495789
+            },
+            {
+              "start": 16.7,
+              "end": 17.0,
+              "word": " coisa",
+              "probability": 0.9997959733009338
+            },
+            {
+              "start": 17.0,
+              "end": 17.2,
+              "word": " que",
+              "probability": 0.9998522996902466
+            },
+            {
+              "start": 17.2,
+              "end": 17.24,
+              "word": " eu",
+              "probability": 0.9995614886283875
+            },
+            {
+              "start": 17.24,
+              "end": 17.4,
+              "word": " vi",
+              "probability": 0.9842174053192139
+            },
+            {
+              "start": 17.4,
+              "end": 17.62,
+              "word": " aqui",
+              "probability": 0.9985249638557434
+            },
+            {
+              "start": 17.62,
+              "end": 17.92,
+              "word": " foi",
+              "probability": 0.9948128461837769
+            },
+            {
+              "start": 17.92,
+              "end": 20.08,
+              "word": " leite.",
+              "probability": 0.8117906153202057
+            }
+          ]
+        },
+        {
+          "start": 20.42,
+          "end": 21.32,
+          "text": "Sem glúten?",
+          "words": [
+            {
+              "start": 20.42,
+              "end": 20.86,
+              "word": " Sem",
+              "probability": 0.9939252734184265
+            },
+            {
+              "start": 20.86,
+              "end": 21.32,
+              "word": " glúten?",
+              "probability": 0.9998539487520853
+            }
+          ]
+        },
+        {
+          "start": 21.56,
+          "end": 22.52,
+          "text": "Sem lactose.",
+          "words": [
+            {
+              "start": 21.56,
+              "end": 21.8,
+              "word": " Sem",
+              "probability": 0.9914925694465637
+            },
+            {
+              "start": 21.8,
+              "end": 22.52,
+              "word": " lactose.",
+              "probability": 0.9989292025566101
+            }
+          ]
+        },
+        {
+          "start": 22.7,
+          "end": 24.04,
+          "text": "Ah, é. Sem lactose.",
+          "words": [
+            {
+              "start": 22.7,
+              "end": 23.1,
+              "word": " Ah",
+              "probability": 0.9904338121414185
+            },
+            {
+              "start": 23.1,
+              "end": 23.12,
+              "word": ",",
+              "probability": 0.9087289571762085
+            },
+            {
+              "start": 23.12,
+              "end": 23.24,
+              "word": " é.",
+              "probability": 0.9989294409751892
+            },
+            {
+              "start": 23.26,
+              "end": 23.42,
+              "word": " Sem",
+              "probability": 0.9995197057723999
+            },
+            {
+              "start": 23.42,
+              "end": 24.04,
+              "word": " lactose.",
+              "probability": 0.9999678134918213
+            }
+          ]
+        },
+        {
+          "start": 25.08,
+          "end": 25.92,
+          "text": "E aí, primo?",
+          "words": [
+            {
+              "start": 25.08,
+              "end": 25.52,
+              "word": " E",
+              "probability": 0.9971112012863159
+            },
+            {
+              "start": 25.52,
+              "end": 25.7,
+              "word": " aí",
+              "probability": 0.9999387264251709
+            },
+            {
+              "start": 25.7,
+              "end": 25.76,
+              "word": ",",
+              "probability": 0.9999293088912964
+            },
+            {
+              "start": 25.76,
+              "end": 25.92,
+              "word": " primo?",
+              "probability": 0.4953024685382843
+            }
+          ]
+        },
+        {
+          "start": 26.16,
+          "end": 26.8,
+          "text": "E aí, primo?",
+          "words": [
+            {
+              "start": 26.16,
+              "end": 26.52,
+              "word": " E",
+              "probability": 0.9667461514472961
+            },
+            {
+              "start": 26.52,
+              "end": 26.62,
+              "word": " aí",
+              "probability": 0.9986734390258789
+            },
+            {
+              "start": 26.62,
+              "end": 26.72,
+              "word": ",",
+              "probability": 0.9996219873428345
+            },
+            {
+              "start": 26.72,
+              "end": 26.8,
+              "word": " primo?",
+              "probability": 0.9974760413169861
+            }
+          ]
+        },
+        {
+          "start": 27.08,
+          "end": 28.98,
+          "text": "O que você pegou aí? Um cafezinho preto?",
+          "words": [
+            {
+              "start": 27.08,
+              "end": 27.28,
+              "word": " O",
+              "probability": 0.97784823179245
+            },
+            {
+              "start": 27.28,
+              "end": 27.3,
+              "word": " que",
+              "probability": 0.9986022114753723
+            },
+            {
+              "start": 27.3,
+              "end": 27.46,
+              "word": " você",
+              "probability": 0.892733633518219
+            },
+            {
+              "start": 27.46,
+              "end": 27.82,
+              "word": " pegou",
+              "probability": 0.9996875524520874
+            },
+            {
+              "start": 27.82,
+              "end": 27.96,
+              "word": " aí?",
+              "probability": 0.9982230067253113
+            },
+            {
+              "start": 28.0,
+              "end": 28.06,
+              "word": " Um",
+              "probability": 0.9969005584716797
+            },
+            {
+              "start": 28.06,
+              "end": 28.52,
+              "word": " cafezinho",
+              "probability": 0.9553759694099426
+            },
+            {
+              "start": 28.52,
+              "end": 28.98,
+              "word": " preto?",
+              "probability": 0.9912469387054443
+            }
+          ]
+        },
+        {
+          "start": 28.98,
+          "end": 29.72,
+          "text": "Um leite e um preto.",
+          "words": [
+            {
+              "start": 28.98,
+              "end": 28.98,
+              "word": " Um",
+              "probability": 0.021077174693346024
+            },
+            {
+              "start": 28.98,
+              "end": 29.24,
+              "word": " leite",
+              "probability": 0.5232834778726101
+            },
+            {
+              "start": 29.24,
+              "end": 29.28,
+              "word": " e",
+              "probability": 0.8525376319885254
+            },
+            {
+              "start": 29.28,
+              "end": 29.36,
+              "word": " um",
+              "probability": 0.7556772828102112
+            },
+            {
+              "start": 29.36,
+              "end": 29.72,
+              "word": " preto.",
+              "probability": 0.9742963910102844
+            }
+          ]
+        },
+        {
+          "start": 30.4,
+          "end": 31.34,
+          "text": "E o que você pegou, Paulo?",
+          "words": [
+            {
+              "start": 30.4,
+              "end": 30.64,
+              "word": " E",
+              "probability": 0.10953115671873093
+            },
+            {
+              "start": 30.64,
+              "end": 30.88,
+              "word": " o",
+              "probability": 0.3822561204433441
+            },
+            {
+              "start": 30.88,
+              "end": 30.88,
+              "word": " que",
+              "probability": 0.26656514406204224
+            },
+            {
+              "start": 30.88,
+              "end": 30.98,
+              "word": " você",
+              "probability": 0.5180395245552063
+            },
+            {
+              "start": 30.98,
+              "end": 31.06,
+              "word": " pegou",
+              "probability": 0.4897288686479442
+            },
+            {
+              "start": 31.06,
+              "end": 31.1,
+              "word": ",",
+              "probability": 0.24985633790493011
+            },
+            {
+              "start": 31.1,
+              "end": 31.34,
+              "word": " Paulo?",
+              "probability": 0.9171096086502075
+            }
+          ]
+        },
+        {
+          "start": 31.64,
+          "end": 32.04,
+          "text": "Leite.",
+          "words": [
+            {
+              "start": 31.64,
+              "end": 32.04,
+              "word": " Leite.",
+              "probability": 0.7626107037067413
+            }
+          ]
+        },
+        {
+          "start": 34.160000000000004,
+          "end": 37.3,
+          "text": "Ah, tem ovo então. Dá pra ir tranquilo sem.",
+          "words": [
+            {
+              "start": 34.160000000000004,
+              "end": 34.64,
+              "word": " Ah",
+              "probability": 0.27556267380714417
+            },
+            {
+              "start": 34.64,
+              "end": 35.12,
+              "word": ",",
+              "probability": 0.8044068217277527
+            },
+            {
+              "start": 35.12,
+              "end": 35.3,
+              "word": " tem",
+              "probability": 0.8590126633644104
+            },
+            {
+              "start": 35.3,
+              "end": 35.68,
+              "word": " ovo",
+              "probability": 0.9083423614501953
+            },
+            {
+              "start": 35.68,
+              "end": 35.88,
+              "word": " então.",
+              "probability": 0.7938083410263062
+            },
+            {
+              "start": 36.08,
+              "end": 36.26,
+              "word": " Dá",
+              "probability": 0.6167172193527222
+            },
+            {
+              "start": 36.26,
+              "end": 36.42,
+              "word": " pra",
+              "probability": 0.3102211058139801
+            },
+            {
+              "start": 36.42,
+              "end": 36.54,
+              "word": " ir",
+              "probability": 0.832471489906311
+            },
+            {
+              "start": 36.54,
+              "end": 37.14,
+              "word": " tranquilo",
+              "probability": 0.9600269794464111
+            },
+            {
+              "start": 37.14,
+              "end": 37.3,
+              "word": " sem.",
+              "probability": 0.5702022314071655
+            }
+          ]
+        },
+        {
+          "start": 38.38000000000001,
+          "end": 39.76,
+          "text": "E o pãozinho?",
+          "words": [
+            {
+              "start": 38.38000000000001,
+              "end": 38.86000000000001,
+              "word": " E",
+              "probability": 0.6551398038864136
+            },
+            {
+              "start": 38.86000000000001,
+              "end": 39.34,
+              "word": " o",
+              "probability": 0.9814988970756531
+            },
+            {
+              "start": 39.34,
+              "end": 39.76,
+              "word": " pãozinho?",
+              "probability": 0.9818088412284851
+            }
+          ]
+        },
+        {
+          "start": 40.18,
+          "end": 41.96,
+          "text": "Pergunta lá se tem ou sem.",
+          "words": [
+            {
+              "start": 40.18,
+              "end": 40.66,
+              "word": " Pergunta",
+              "probability": 0.7842719554901123
+            },
+            {
+              "start": 40.66,
+              "end": 40.92,
+              "word": " lá",
+              "probability": 0.9598535299301147
+            },
+            {
+              "start": 40.92,
+              "end": 41.26,
+              "word": " se",
+              "probability": 0.7937664985656738
+            },
+            {
+              "start": 41.26,
+              "end": 41.54,
+              "word": " tem",
+              "probability": 0.9760476350784302
+            },
+            {
+              "start": 41.54,
+              "end": 41.7,
+              "word": " ou",
+              "probability": 0.45847856998443604
+            },
+            {
+              "start": 41.7,
+              "end": 41.96,
+              "word": " sem.",
+              "probability": 0.398220419883728
+            }
+          ]
+        },
+        {
+          "start": 42.14,
+          "end": 43.3,
+          "text": "Eu vou comer esse na sala mesmo.",
+          "words": [
+            {
+              "start": 42.14,
+              "end": 42.2,
+              "word": " Eu",
+              "probability": 0.7763037085533142
+            },
+            {
+              "start": 42.2,
+              "end": 42.22,
+              "word": " vou",
+              "probability": 0.9814024567604065
+            },
+            {
+              "start": 42.22,
+              "end": 42.52,
+              "word": " comer",
+              "probability": 0.9301159381866455
+            },
+            {
+              "start": 42.52,
+              "end": 42.58,
+              "word": " esse",
+              "probability": 0.4470595717430115
+            },
+            {
+              "start": 42.58,
+              "end": 42.76,
+              "word": " na",
+              "probability": 0.27626752853393555
+            },
+            {
+              "start": 42.76,
+              "end": 43.04,
+              "word": " sala",
+              "probability": 0.6186621785163879
+            },
+            {
+              "start": 43.04,
+              "end": 43.3,
+              "word": " mesmo.",
+              "probability": 0.7820095419883728
+            }
+          ]
+        },
+        {
+          "start": 43.44,
+          "end": 43.9,
+          "text": "É isso aí.",
+          "words": [
+            {
+              "start": 43.44,
+              "end": 43.56,
+              "word": " É",
+              "probability": 0.9086978435516357
+            },
+            {
+              "start": 43.56,
+              "end": 43.76,
+              "word": " isso",
+              "probability": 0.9715680480003357
+            },
+            {
+              "start": 43.76,
+              "end": 43.9,
+              "word": " aí.",
+              "probability": 0.8918978571891785
+            }
+          ]
+        },
+        {
+          "start": 58.98,
+          "end": 59.8,
+          "text": "Eu vou comer esse.",
+          "words": [
+            {
+              "start": 58.98,
+              "end": 59.24,
+              "word": " Eu",
+              "probability": 0.019285578280687332
+            },
+            {
+              "start": 59.24,
+              "end": 59.52,
+              "word": " vou",
+              "probability": 0.34118133783340454
+            },
+            {
+              "start": 59.52,
+              "end": 59.8,
+              "word": " comer",
+              "probability": 0.003704901086166501
+            },
+            {
+              "start": 59.8,
+              "end": 59.8,
+              "word": " esse.",
+              "probability": 0.003350883489474654
+            }
+          ]
+        },
+        {
+          "start": 59.82,
+          "end": 60.28,
+          "text": "Eu vou comer esse.",
+          "words": [
+            {
+              "start": 59.82,
+              "end": 59.92,
+              "word": " Eu",
+              "probability": 0.3916057050228119
+            },
+            {
+              "start": 59.92,
+              "end": 60.28,
+              "word": " vou",
+              "probability": 0.7203039526939392
+            },
+            {
+              "start": 60.28,
+              "end": 60.28,
+              "word": " comer",
+              "probability": 0.966678261756897
+            },
+            {
+              "start": 60.28,
+              "end": 60.28,
+              "word": " esse.",
+              "probability": 0.7861000299453735
+            }
+          ]
+        },
+        {
+          "start": 60.28,
+          "end": 60.64,
+          "text": "Eu vou comer esse.",
+          "words": [
+            {
+              "start": 60.28,
+              "end": 60.28,
+              "word": " Eu",
+              "probability": 0.8554338812828064
+            },
+            {
+              "start": 60.28,
+              "end": 60.36,
+              "word": " vou",
+              "probability": 0.9875808954238892
+            },
+            {
+              "start": 60.36,
+              "end": 60.36,
+              "word": " comer",
+              "probability": 0.9941880702972412
+            },
+            {
+              "start": 60.36,
+              "end": 60.64,
+              "word": " esse.",
+              "probability": 0.9783761501312256
+            }
+          ]
+        },
+        {
+          "start": 60.64,
+          "end": 60.82,
+          "text": "Eu vou comer esse.",
+          "words": [
+            {
+              "start": 60.64,
+              "end": 60.82,
+              "word": " Eu",
+              "probability": 0.9275654554367065
+            },
+            {
+              "start": 60.82,
+              "end": 60.82,
+              "word": " vou",
+              "probability": 0.9952711462974548
+            },
+            {
+              "start": 60.82,
+              "end": 60.82,
+              "word": " comer",
+              "probability": 0.9971479773521423
+            },
+            {
+              "start": 60.82,
+              "end": 60.82,
+              "word": " esse.",
+              "probability": 0.9908197522163391
+            }
+          ]
+        }
+      ],
+      "language": "pt",
+      "confidence": 1,
+      "status": "completed",
+      "word_count": 105,
+      "duration": 60.82,
+      "error": null,
+      "processing_time": 193.65238738059998
+    }
+  },
+  "transcription_summary": {
+    "total_videos": 10,
+    "successful_transcriptions": 10,
+    "failed_transcriptions": 0,
+    "total_words": 440,
+    "average_confidence": 1.0,
+    "processing_time": 691.0469670295715,
+    "languages_detected": [
+      "pt"
+    ]
+  }
+}

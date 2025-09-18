@@ -1,0 +1,13 @@
+{
+  "WORKSPACE_ROOT": "C:\\VIRTUALENVS\\super_editor (py)\\workspace",
+  "SOURCES_DIR": "C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources",
+  "OUTPUTS_DIR": "C:\\VIRTUALENVS\\super_editor (py)\\workspace\\outputs",
+  "CREDENTIALS_DIR": "C:\\VIRTUALENVS\\super_editor (py)\\credentials",
+  "HAS_NVIDIA_SMI": true,
+  "NVENC_USABLE": true,
+  "has_nvenc": true,
+  "has_libx264": true,
+  "environment_checked": true,
+  "ffmpeg_available": true,
+  "last_updated": "2025-09-17T20:54:54.848734"
+}

@@ -1,0 +1,17 @@
+{
+  "google_drive_configured": true,
+  "google_drive_available": true,
+  "google_drive_status": "configured",
+  "google_drive_error": null,
+  "google_drive_credentials_file": "credentials\\credentials.json",
+  "google_drive_token_file": "credentials\\token.pickle",
+  "google_drive_folder_id": null,
+  "last_updated": "2025-09-17T20:53:08.484306",
+  "google_drive_upload_available": true,
+  "google_drive_upload_implemented": true,
+  "google_drive_upload_completed": true,
+  "google_drive_uploaded_files": 17,
+  "google_drive_skipped_files": 0,
+  "google_drive_error_files": 0,
+  "google_drive_folder_name": "Super Editor Outputs"
+}

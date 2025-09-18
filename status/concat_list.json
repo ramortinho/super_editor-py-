@@ -1,0 +1,101 @@
+{
+  "ffmpeg_concat_list": [
+    "file 'C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016384.MP4'",
+    "file 'C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016385.MP4'",
+    "file 'C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016386.MP4'",
+    "file 'C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016387.MP4'",
+    "file 'C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016388.MP4'",
+    "file 'C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016389.MP4'",
+    "file 'C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016390.MP4'",
+    "file 'C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016391.MP4'",
+    "file 'C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016392.MP4'",
+    "file 'C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016393.MP4'"
+  ],
+  "metadata": {
+    "total_videos": 10,
+    "created_at": "2025-09-17 22:21:20",
+    "mode": "audio-crossfade",
+    "segments": [
+      {
+        "video_name": "GX016384.MP4",
+        "video_path": "C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016384.MP4",
+        "start_time": 0.0,
+        "end_time": 0.0,
+        "duration": 0.0,
+        "offset": 0.0
+      },
+      {
+        "video_name": "GX016385.MP4",
+        "video_path": "C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016385.MP4",
+        "start_time": 0.0,
+        "end_time": 0.0,
+        "duration": 0.0,
+        "offset": 0.0
+      },
+      {
+        "video_name": "GX016386.MP4",
+        "video_path": "C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016386.MP4",
+        "start_time": 0.0,
+        "end_time": 0.0,
+        "duration": 0.0,
+        "offset": 0.0
+      },
+      {
+        "video_name": "GX016387.MP4",
+        "video_path": "C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016387.MP4",
+        "start_time": 0.0,
+        "end_time": 0.0,
+        "duration": 0.0,
+        "offset": 0.0
+      },
+      {
+        "video_name": "GX016388.MP4",
+        "video_path": "C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016388.MP4",
+        "start_time": 0.0,
+        "end_time": 0.0,
+        "duration": 0.0,
+        "offset": 0.0
+      },
+      {
+        "video_name": "GX016389.MP4",
+        "video_path": "C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016389.MP4",
+        "start_time": 0.0,
+        "end_time": 0.0,
+        "duration": 0.0,
+        "offset": 0.0
+      },
+      {
+        "video_name": "GX016390.MP4",
+        "video_path": "C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016390.MP4",
+        "start_time": 0.0,
+        "end_time": 0.0,
+        "duration": 0.0,
+        "offset": 0.0
+      },
+      {
+        "video_name": "GX016391.MP4",
+        "video_path": "C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016391.MP4",
+        "start_time": 0.0,
+        "end_time": 0.0,
+        "duration": 0.0,
+        "offset": 0.0
+      },
+      {
+        "video_name": "GX016392.MP4",
+        "video_path": "C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016392.MP4",
+        "start_time": 0.0,
+        "end_time": 0.0,
+        "duration": 0.0,
+        "offset": 0.0
+      },
+      {
+        "video_name": "GX016393.MP4",
+        "video_path": "C:\\VIRTUALENVS\\super_editor (py)\\workspace\\sources\\GX016393.MP4",
+        "start_time": 0.0,
+        "end_time": 0.0,
+        "duration": 0.0,
+        "offset": 0.0
+      }
+    ]
+  }
+}

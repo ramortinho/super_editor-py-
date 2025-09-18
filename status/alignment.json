@@ -1,0 +1,96 @@
+{
+  "audio_alignment_available": true,
+  "audio_alignment_implemented": true,
+  "audio_aligned": true,
+  "alignment_data": {
+    "GX016384.MP4": {
+      "offset": 0.0,
+      "correlation": 1.0,
+      "is_reference": false,
+      "status": "aligned",
+      "error": null,
+      "processing_time": 3.857325792312622
+    },
+    "GX016385.MP4": {
+      "offset": 0.0,
+      "correlation": 1.0,
+      "is_reference": false,
+      "status": "aligned",
+      "error": null,
+      "processing_time": 1.6986143589019775
+    },
+    "GX016386.MP4": {
+      "offset": 0.0,
+      "correlation": 1.0,
+      "is_reference": false,
+      "status": "aligned",
+      "error": null,
+      "processing_time": 1.9087448120117188
+    },
+    "GX016387.MP4": {
+      "offset": 0.0,
+      "correlation": 1.0,
+      "is_reference": false,
+      "status": "aligned",
+      "error": null,
+      "processing_time": 3.8763580322265625
+    },
+    "GX016388.MP4": {
+      "offset": 0.0,
+      "correlation": 1.0,
+      "is_reference": false,
+      "status": "aligned",
+      "error": null,
+      "processing_time": 1.2962820529937744
+    },
+    "GX016389.MP4": {
+      "offset": 0.0,
+      "correlation": 1.0,
+      "is_reference": false,
+      "status": "aligned",
+      "error": null,
+      "processing_time": 2.7653820514678955
+    },
+    "GX016390.MP4": {
+      "offset": 0.0,
+      "correlation": 1.0,
+      "is_reference": false,
+      "status": "aligned",
+      "error": null,
+      "processing_time": 1.2795932292938232
+    },
+    "GX016391.MP4": {
+      "offset": 0.0,
+      "correlation": 1.0,
+      "is_reference": false,
+      "status": "aligned",
+      "error": null,
+      "processing_time": 1.6142139434814453
+    },
+    "GX016392.MP4": {
+      "offset": 0.0,
+      "correlation": 1.0,
+      "is_reference": false,
+      "status": "aligned",
+      "error": null,
+      "processing_time": 1.9540507793426514
+    },
+    "GX016393.MP4": {
+      "offset": 0.0,
+      "correlation": 1.0,
+      "is_reference": false,
+      "status": "aligned",
+      "error": null,
+      "processing_time": 4.293099880218506
+    }
+  },
+  "alignment_summary": {
+    "total_videos": 10,
+    "successful_alignments": 10,
+    "failed_alignments": 0,
+    "average_correlation": 1.0,
+    "quality_score": 1.0,
+    "processing_time": 24.545010566711426
+  },
+  "last_updated": "2025-09-17T20:58:05.744720"
+}

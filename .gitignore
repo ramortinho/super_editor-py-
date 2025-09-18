@@ -40,11 +40,7 @@ venv.bak/
 Thumbs.db
 
 # Project specific
-workspace/outputs/
-workspace/audio/
-workspace/sources/
-workspace/transcriptions/
-workspace/status_backup.json
+workspace/
 logs/
 *.log
 

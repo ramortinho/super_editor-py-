@@ -56,3 +56,6 @@ credentials/credentials.json
 *.tmp
 *.temp
 temp_*
+
+# Status files
+status/environment.json

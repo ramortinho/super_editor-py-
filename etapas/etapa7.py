@@ -298,11 +298,12 @@ class Etapa7(BaseEtapa):
         # Por enquanto, retorna um valor fixo baseado na configuração
         return self.config.window_seconds
     
-    def _process_videos_turbo(self, video_files: List[Dict], output_path: str) -> ProcessingResult:
-        """Processa vídeos com modo turbo e crossfade."""
+    def _process_audio_crossfade_step1(self, video_files: List[Dict], output_dir: Path) -> ProcessingResult:
+        """Etapa 1: Separação de áudios e vídeos (mantém temporários)."""
         start_time = time.time()
         
-        print(f"⚡ Processando {len(video_files)} vídeos em modo turbo...")
+        print(f"🎬 Etapa 1: Separando áudios e vídeos...")
+        print(f"   Processando {len(video_files)} vídeos...")
         
         try:
             # Converte para lista de paths
@@ -317,7 +318,7 @@ class Etapa7(BaseEtapa):
             
             if len(files) < 2:
                 return ProcessingResult(
-                    output_path=output_path,
+                    output_path="",
                     status="error",
                     processing_time=time.time() - start_time,
                     file_size=0,
@@ -326,11 +327,15 @@ class Etapa7(BaseEtapa):
                     error_message="É necessário pelo menos 2 vídeos"
                 )
             
-            # Obtém diretório de outputs
-            output_dir = Path(output_path).parent
-            output_dir.mkdir(exist_ok=True)
+            # Cria diretórios de trabalho com timestamp
+            timestamp = int(time.time())
+            temp_base_dir = output_dir / "temp"
+            timestamp_dir = temp_base_dir / str(timestamp)
+            temp_base_dir.mkdir(exist_ok=True)
+            timestamp_dir.mkdir(exist_ok=True)
             
             # 1) Planejamento de cortes
+            print("[info] Planejando cortes...")
             t0 = time.time()
             cuts = [0.0]
             for i in range(1, len(files)):
@@ -345,167 +350,110 @@ class Etapa7(BaseEtapa):
             cut_sheet = {
                 "sources_dir": str(Path(files[0]).parent),
                 "outputs_dir": str(output_dir),
+                "temp_base_dir": str(temp_base_dir),
+                "timestamp_dir": str(timestamp_dir),
+                "timestamp": timestamp,
                 "window_seconds": float(self.config.window_seconds),
                 "audio_xfade_s": float(self.config.audio_xfade_s),
                 "kept_files": [{"path": str(f), "cut_from_start": float(cuts[i])} for i, f in enumerate(files)],
-                "dropped_files": [str(p) for p in dropped]
+                "dropped_files": [str(p) for p in dropped],
+                "step": 1,
+                "status": "separated"
             }
             
-            with open(output_dir / "cut_sheet.json", "w", encoding="utf-8") as f:
+            # Salva cut sheet na pasta status
+            status_dir = Path("status")
+            status_dir.mkdir(exist_ok=True)
+            with open(status_dir / "cut_sheet.json", "w", encoding="utf-8") as f:
                 json.dump(cut_sheet, f, ensure_ascii=False, indent=2)
             
-            # 2) Processamento de vídeo (copy, -an)
-            print("[info] Preparando trims de VÍDEO (copy, -an)…")
+            # 2) Separação de vídeos (copy, -an)
+            print("[info] Separando VÍDEOS (copy, -an)...")
             t0 = time.time()
-            trimmed_videos = []
+            separated_videos = []
             
             for idx, f in enumerate(files):
                 cut = cuts[idx]
-                tdst = str(output_dir / f"_fast_video_{idx:03d}.mp4")
-                ok = self._fast_trim_copy_video_only(f, cut, tdst)
+                video_dst = str(timestamp_dir / f"video_{idx:03d}_{Path(f).stem}.mp4")
+                ok = self._fast_trim_copy_video_only(f, cut, video_dst)
                 
                 if not ok:
-                    print(f"[warn] Falha no vídeo copy em {Path(f).name}.")
+                    print(f"[warn] Falha ao separar vídeo de {Path(f).name}")
                     return ProcessingResult(
-                        output_path=output_path,
+                        output_path="",
                         status="error",
                         processing_time=time.time() - start_time,
                         file_size=0,
                         videos_processed=idx,
                         videos_dropped=len(dropped),
-                        error_message=f"Falha no vídeo copy em {Path(f).name}"
+                        error_message=f"Falha ao separar vídeo de {Path(f).name}"
                     )
                 
-                vdur = get_video_duration(tdst) or 0.0
+                vdur = get_video_duration(video_dst) or 0.0
                 print(f"  ▸ {Path(f).name}: start={cut:.3f}s  dur(video)={vdur:.3f}s")
-                trimmed_videos.append(tdst)
+                separated_videos.append(video_dst)
             
-            # Concatena vídeos
-            video_only_path = str(output_dir / "_video_only.mp4")
-            ok_concat, err = self._concat_demuxer_copy_files(trimmed_videos, video_only_path)
+            print(f"[done] {len(separated_videos)} vídeos separados em: {timestamp_dir}")
+            print(f"[timing] separação de vídeos: {time.time()-t0:.2f}s")
             
-            if not ok_concat:
-                print("[warn] Concat de vídeo-only falhou.")
-                print((err or "")[:500])
-                return ProcessingResult(
-                    output_path=output_path,
-                    status="error",
-                    processing_time=time.time() - start_time,
-                    file_size=0,
-                    videos_processed=len(files),
-                    videos_dropped=len(dropped),
-                    error_message=f"Falha na concatenação de vídeo: {err[:200]}"
-                )
-            
-            print(f"[done] Vídeo-only concatenado: {video_only_path}")
-            print(f"[timing] vídeo (trim+concat): {time.time()-t0:.2f}s")
-            
-            # Limpa trims de vídeo
-            self._purge_by_prefixes(output_dir, ["_fast_video_"])
-            self._log_space("(após video-only)")
-            
-            # 3) Processamento de áudio com crossfade
-            print(f"[info] Gerando ÁUDIO com crossfade d={self.config.audio_xfade_s:.2f}s...")
+            # 3) Separação de áudios
+            print("[info] Separando ÁUDIOS...")
             t0 = time.time()
-            trimmed_audios = []
+            separated_audios = []
             
             for idx, f in enumerate(files):
                 cut = cuts[idx]
-                adst = str(output_dir / f"_ax_{idx:03d}.m4a")
-                ok = self._make_audio_trim_copy(f, cut, adst)
+                audio_dst = str(timestamp_dir / f"audio_{idx:03d}_{Path(f).stem}.m4a")
+                ok = self._make_audio_trim_copy(f, cut, audio_dst)
                 
                 if not ok:
-                    print(f"[error] Falha ao preparar áudio de {Path(f).name}")
+                    print(f"[warn] Falha ao separar áudio de {Path(f).name}")
                     return ProcessingResult(
-                        output_path=output_path,
+                        output_path="",
                         status="error",
                         processing_time=time.time() - start_time,
                         file_size=0,
                         videos_processed=len(files),
                         videos_dropped=len(dropped),
-                        error_message=f"Falha ao preparar áudio de {Path(f).name}"
+                        error_message=f"Falha ao separar áudio de {Path(f).name}"
                     )
-                trimmed_audios.append(adst)
+                
+                separated_audios.append(audio_dst)
             
-            # Mistura áudios
-            audio_mix_path = str(output_dir / "_audmix.m4a")
-            ok = self._mix_audio_from_trimmed(trimmed_audios, audio_mix_path)
+            print(f"[done] {len(separated_audios)} áudios separados em: {timestamp_dir}")
+            print(f"[timing] separação de áudios: {time.time()-t0:.2f}s")
+            print(f"[info] Diretório de trabalho: {timestamp_dir}")
             
-            if not ok or not Path(audio_mix_path).exists():
-                print("[error] Falha ao gerar áudio com crossfade.")
-                return ProcessingResult(
-                    output_path=output_path,
-                    status="error",
-                    processing_time=time.time() - start_time,
-                    file_size=0,
-                    videos_processed=len(files),
-                    videos_dropped=len(dropped),
-                    error_message="Falha ao gerar áudio com crossfade"
-                )
+            # Atualiza cut sheet com arquivos separados
+            cut_sheet.update({
+                "separated_videos": separated_videos,
+                "separated_audios": separated_audios,
+                "step": 1,
+                "status": "completed"
+            })
             
-            print(f"[done] Áudio mix: {audio_mix_path}")
-            print(f"[timing] áudio (xfade): {time.time()-t0:.2f}s")
-            self._log_space("(após audio mix)")
-            
-            # 4) Mux final (vídeo copy + áudio mix)
-            if self._get_free_space_gb() < self.space_margin_gb:
-                print(f"[clean] espaço < {self.space_margin_gb} GB → removendo arquivos temporários...")
-                self._purge_by_prefixes(output_dir, ["_plan_", "_a_tail", "_b_head"])
-            
-            safe_remove(output_path)
-            t0 = time.time()
-            
-            code, out, err = run_cmd([
-                "ffmpeg", "-y",
-                "-i", video_only_path, "-i", audio_mix_path,
-                "-map", "0:v:0", "-map", "1:a:0",
-                "-c:v", "copy",
-                "-c:a", "aac", "-b:a", self.config.audio_br,
-                "-movflags", "+faststart",
-                output_path
-            ])
-            
-            if code != 0:
-                print("[error] Falha ao muxar vídeo+áudio.")
-                print((err or "")[:600])
-                return ProcessingResult(
-                    output_path=output_path,
-                    status="error",
-                    processing_time=time.time() - start_time,
-                    file_size=0,
-                    videos_processed=len(files),
-                    videos_dropped=len(dropped),
-                    error_message=f"Falha ao muxar vídeo+áudio: {err[:200]}"
-                )
-            
-            print(f"[done] Saída (Turbo + xfade): {output_path}")
-            print(f"[timing] mux final: {time.time()-t0:.2f}s")
-            
-            # Limpeza final
-            self._purge_by_prefixes(output_dir, ["_fast_video_", "_ax_", "_audmix", "_concat_list", "_plan_", "_a_tail", "_b_head"])
-            safe_remove(video_only_path)
-            safe_remove(audio_mix_path)
-            self._log_space("(final)")
+            # Atualiza cut sheet na pasta status
+            with open(status_dir / "cut_sheet.json", "w", encoding="utf-8") as f:
+                json.dump(cut_sheet, f, ensure_ascii=False, indent=2)
             
             processing_time = time.time() - start_time
-            file_size = Path(output_path).stat().st_size if Path(output_path).exists() else 0
-            
-            print(f"[timing] total: {processing_time:.2f}s")
+            print(f"[timing] total etapa 1: {processing_time:.2f}s")
+            self._log_space("(após separação)")
             
             return ProcessingResult(
-                output_path=output_path,
+                output_path=str(output_dir),
                 status="completed",
                 processing_time=processing_time,
-                file_size=file_size,
+                file_size=0,
                 videos_processed=len(files),
                 videos_dropped=len(dropped)
             )
             
         except Exception as e:
             processing_time = time.time() - start_time
-            print(f"❌ Exceção durante processamento: {e}")
+            print(f"❌ Exceção durante separação: {e}")
             return ProcessingResult(
-                output_path=output_path,
+                output_path="",
                 status="error",
                 processing_time=processing_time,
                 file_size=0,
@@ -515,8 +463,9 @@ class Etapa7(BaseEtapa):
             )
     
     def execute(self) -> bool:
-        """Executa a etapa 7."""
-        print("⚡ Processamento turbo com crossfade de áudio...")
+        """Executa a etapa 7 - Etapa 1: Separação de áudios e vídeos."""
+        print("🎬 Etapa 7 - Modo Audio-Crossfade")
+        print("   Etapa 1: Separação de áudios e vídeos")
         print()
         
         # Verifica dependências
@@ -537,22 +486,17 @@ class Etapa7(BaseEtapa):
         output_dir = workspace_root / "outputs"
         output_dir.mkdir(exist_ok=True)
         
-        # Gera nome do arquivo de saída
-        timestamp = int(time.time())
-        output_path = output_dir / f"{timestamp}_merged_videos_audio_crossfade.mp4"
-        
-        # Processa vídeos
-        result = self._process_videos_turbo(video_files, str(output_path))
+        # Processa vídeos - Etapa 1: Separação
+        result = self._process_audio_crossfade_step1(video_files, output_dir)
         
         # Salva status
         status.update({
-            "turbo_processing_available": result.status == "completed",
-            "turbo_processing_implemented": True,
-            "turbo_processing_data": {
-                "output_path": result.output_path,
+            "audio_crossfade_step1_available": result.status == "completed",
+            "audio_crossfade_step1_implemented": True,
+            "audio_crossfade_step1_data": {
+                "output_dir": result.output_path,
                 "status": result.status,
                 "processing_time": result.processing_time,
-                "file_size": result.file_size,
                 "videos_processed": result.videos_processed,
                 "videos_dropped": result.videos_dropped,
                 "error": result.error_message
@@ -560,18 +504,14 @@ class Etapa7(BaseEtapa):
         })
         self.save_status(status)
         
-        # Limpa arquivos temporários
-        print("🧹 Limpando arquivos temporários...")
-        cleaned = self.cleanup_temp_files()
-        if cleaned > 0:
-            print(f"   Removidos {cleaned} arquivos temporários")
-        
         if result.status == "completed":
-            self.print_success("Processamento turbo com crossfade concluído com sucesso")
-            print(f"   Arquivo: {Path(result.output_path).name} ({result.file_size / (1024*1024):.1f} MB)")
+            self.print_success("Etapa 1 concluída com sucesso - Áudios e vídeos separados")
+            print(f"   Diretório de trabalho: {result.output_path}")
             print(f"   Vídeos processados: {result.videos_processed}")
             print(f"   Vídeos descartados: {result.videos_dropped}")
+            print(f"   Estrutura: temp/(timestamp)/")
+            print(f"   Arquivos temporários mantidos para acompanhamento")
             return True
         else:
-            self.print_error(f"Falha no processamento turbo: {result.error_message}")
+            self.print_error(f"Falha na Etapa 1: {result.error_message}")
             return False

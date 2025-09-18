@@ -56,7 +56,7 @@ class TranscriptionResult:
 @dataclass
 class TextAlignmentConfig:
     """Configuração do alinhamento por texto."""
-    model_size: str = "base"  # Modelo padrão (pode ser alterado)
+    model_size: str = "large-v3"  # Modelo mais robusto por padrão
     language: Optional[str] = "pt"  # Português como idioma base
     beam_size: int = 5
     best_of: int = 5
@@ -82,7 +82,7 @@ class TextAlignmentSummary:
 class Etapa5(BaseEtapa):
     """Etapa 5: Alinhamento por Texto."""
     
-    def __init__(self, model_size: str = "base"):
+    def __init__(self, model_size: str = "large-v3"):
         super().__init__(
             etapa_id=5,
             nome="Alinhamento por Texto",

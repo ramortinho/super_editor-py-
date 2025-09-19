@@ -21,6 +21,7 @@ from core.base import BaseEtapa
 from utils.general import run_cmd, format_seconds
 from utils.file import safe_remove
 from utils.video import get_video_duration, ffprobe_streams
+import subprocess
 
 class ProcessingMode(Enum):
     """Modos de processamento disponíveis."""
@@ -186,7 +187,7 @@ class Etapa7(BaseEtapa):
         cmd = ["ffmpeg", "-y"]
         
         if cut_s and cut_s > 0:
-            cmd += ["-i", src, "-ss", f"{cut_s:.3f}"]
+            cmd += ["-ss", f"{cut_s:.3f}", "-i", src]
         else:
             cmd += ["-i", src]
         
@@ -229,24 +230,385 @@ class Etapa7(BaseEtapa):
         return code == 0, (err or "")
     
     def _make_audio_trim_copy(self, src: str, cut_s: float, dst: str) -> bool:
-        """Cria cópia de áudio recortada."""
+        """Cria cópia de áudio recortada sem re-encoding."""
         safe_remove(dst)
         cmd = ["ffmpeg", "-y"]
         
         if cut_s and cut_s > 0:
-            cmd += ["-i", src, "-ss", f"{cut_s:.3f}"]
+            cmd += ["-ss", f"{cut_s:.3f}", "-i", src]
         else:
             cmd += ["-i", src]
         
         cmd += [
-            "-vn", "-ar", str(self.config.audio_sr), 
-            "-ac", str(self.config.audio_ch), 
-            "-c:a", "aac", "-b:a", self.config.audio_br, 
-            dst
+            "-vn", "-c:a", "copy", "-avoid_negative_ts", "make_zero", dst
         ]
         
         code, out, err = run_cmd(cmd)
         return code == 0
+    
+    def _trim_video_to_duration(self, src: str, target_duration: float, dst: str) -> bool:
+        """Corta vídeo para duração exata sem re-encoding."""
+        safe_remove(dst)
+        cmd = [
+            "ffmpeg", "-y", "-i", src, "-t", f"{target_duration:.9f}",
+            "-an", "-c:v", "copy", "-avoid_negative_ts", "make_zero", dst
+        ]
+        code, out, err = run_cmd(cmd)
+        return code == 0
+    
+    def _trim_audio_to_duration(self, src: str, target_duration: float, dst: str) -> bool:
+        """Corta áudio para duração exata sem re-encoding."""
+        safe_remove(dst)
+        cmd = [
+            "ffmpeg", "-y", "-i", src, "-t", f"{target_duration:.9f}",
+            "-vn", "-c:a", "copy", "-avoid_negative_ts", "make_zero", dst
+        ]
+        code, out, err = run_cmd(cmd)
+        return code == 0
+    
+    def _get_audio_duration(self, file_path: str) -> float:
+        """Obtém duração do áudio usando ffprobe."""
+        try:
+            cmd = [
+                "ffprobe", "-v", "quiet", "-show_entries", "format=duration",
+                "-of", "csv=p=0", str(file_path)
+            ]
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
+            if result.returncode == 0:
+                return float(result.stdout.strip())
+            return None
+        except Exception as e:
+            print(f"Erro ao obter duração do áudio {file_path}: {e}")
+            return None
+    
+    def _trim_video_3s_edges(self, src: str, dst: str) -> bool:
+        """Remove 3s do início e 3s do final do vídeo."""
+        safe_remove(dst)
+        # Primeiro obtém a duração total
+        duration = self._get_audio_duration(src)
+        if not duration:
+            return False
+        
+        # Calcula a duração final (remove 6s total: 3s início + 3s final)
+        final_duration = duration - 6.0
+        if final_duration <= 0:
+            return False
+        
+        cmd = [
+            "ffmpeg", "-y", "-i", src, "-ss", "3.0", "-t", f"{final_duration:.3f}",
+            "-an", "-c:v", "copy", "-avoid_negative_ts", "make_zero", dst
+        ]
+        code, out, err = run_cmd(cmd)
+        if code != 0:
+            print(f"Erro no trim: {err}")
+        return code == 0
+    
+    def _create_audio_crossfade(self, audio_files: List[str], output_path: str) -> bool:
+        """Cria crossfade de áudio usando filtro acrossfade do FFmpeg."""
+        if len(audio_files) < 2:
+            return False
+        
+        safe_remove(output_path)
+        
+        # Para apenas 2 arquivos, usa acrossfade simples
+        if len(audio_files) == 2:
+            cmd = [
+                "ffmpeg", "-y", "-i", audio_files[0], "-i", audio_files[1],
+                "-filter_complex", "[0:a][1:a]acrossfade=d=1:o1=0:o2=0[out]",
+                "-map", "[out]", "-c:a", "aac", "-b:a", "128k", output_path
+            ]
+        else:
+            # Para múltiplos arquivos, usa concat com crossfade
+            # Primeiro cria um arquivo de lista
+            list_file = output_path.replace(".mp4", "_list.txt")
+            with open(list_file, 'w', encoding='utf-8') as f:
+                for audio_file in audio_files:
+                    # Usa caminho absoluto para evitar problemas
+                    abs_path = Path(audio_file).resolve()
+                    f.write(f"file '{abs_path}'\n")
+            
+            # Usa concat demuxer (mais simples e eficiente)
+            cmd = [
+                "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", list_file,
+                "-c", "copy", output_path
+            ]
+        
+        code, out, err = run_cmd(cmd)
+        
+        # Limpa arquivo temporário se existir
+        if len(audio_files) > 2:
+            list_file = output_path.replace(".mp4", "_list.txt")
+            if Path(list_file).exists():
+                Path(list_file).unlink()
+        
+        if code != 0:
+            print(f"Erro no crossfade: {err}")
+        
+        return code == 0
+    
+    def _create_video_concat(self, video_files: List[str], output_path: str) -> bool:
+        """Concatena vídeos usando FFmpeg concat demuxer (copy codec)."""
+        if len(video_files) < 2:
+            return False
+        
+        safe_remove(output_path)
+        
+        # Cria arquivo de lista para concat
+        list_file = output_path.replace(".mp4", "_list.txt")
+        with open(list_file, 'w', encoding='utf-8') as f:
+            for video_file in video_files:
+                # Usa caminho absoluto para evitar problemas
+                abs_path = Path(video_file).resolve()
+                f.write(f"file '{abs_path}'\n")
+        
+        # Usa concat demuxer com copy codec (sem reencodamento)
+        cmd = [
+            "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", list_file,
+            "-c", "copy", output_path
+        ]
+        
+        code, out, err = run_cmd(cmd)
+        
+        # Limpa arquivo temporário
+        if Path(list_file).exists():
+            Path(list_file).unlink()
+        
+        if code != 0:
+            print(f"Erro na concatenação: {err}")
+        
+        return code == 0
+    
+    def _merge_audio_video_final(self, video_path: str, audio_path: str, output_path: str) -> bool:
+        """Mescla áudio final com vídeo final usando copy codec."""
+        safe_remove(output_path)
+        
+        cmd = [
+            "ffmpeg", "-y", "-i", video_path, "-i", audio_path,
+            "-c:v", "copy", "-c:a", "copy", "-map", "0:v:0", "-map", "1:a:0",
+            "-shortest", output_path
+        ]
+        
+        code, out, err = run_cmd(cmd)
+        
+        if code != 0:
+            print(f"Erro na mesclagem final: {err}")
+        
+        return code == 0
+    
+    def _process_audio_crossfade_step2(self, video_files: List[Dict], output_dir: Path) -> ProcessingResult:
+        """Etapa 2: Cortes de vídeo e separação de áudios em 3 partes."""
+        start_time = time.time()
+        
+        print(f"🎬 Etapa 2: Cortes e separação de áudios...")
+        print(f"   Processando {len(video_files)} vídeos...")
+        
+        try:
+            # Carrega cut_sheet
+            cut_sheet_path = Path("status/cut_sheet.json")
+            if not cut_sheet_path.exists():
+                return ProcessingResult(
+                    output_path="",
+                    status="error",
+                    processing_time=0.0,
+                    file_size=0,
+                    videos_processed=0,
+                    videos_dropped=0,
+                    error_message="cut_sheet.json não encontrado"
+                )
+            
+            with open(cut_sheet_path, 'r', encoding='utf-8') as f:
+                cut_sheet = json.load(f)
+            
+            separated_videos = cut_sheet.get("separated_videos", [])
+            separated_audios = cut_sheet.get("separated_audios", [])
+            
+            if len(separated_videos) != len(separated_audios):
+                return ProcessingResult(
+                    output_path="",
+                    status="error",
+                    processing_time=0.0,
+                    file_size=0,
+                    videos_processed=0,
+                    videos_dropped=0,
+                    error_message="Número de vídeos e áudios não confere"
+                )
+            
+            # Cria diretório de trabalho
+            timestamp_dir = Path(cut_sheet.get("timestamp_dir", ""))
+            if not timestamp_dir.exists():
+                return ProcessingResult(
+                    output_path="",
+                    status="error",
+                    processing_time=0.0,
+                    file_size=0,
+                    videos_processed=0,
+                    videos_dropped=0,
+                    error_message="Diretório de trabalho não encontrado"
+                )
+            
+            # 1) Usa vídeos sync diretamente (sem cortes)
+            print("[info] Usando vídeos sync diretamente (sem cortes)...")
+            t0 = time.time()
+            sync_videos = []
+            
+            for idx, video_path in enumerate(separated_videos):
+                video_file = Path(video_path)
+                sync_videos.append(str(video_file))
+                print(f"   ✅ {video_file.name}: Usado diretamente")
+            
+            print(f"[done] {len(sync_videos)} vídeos sync utilizados")
+            print(f"[timing] preparação de vídeos: {time.time()-t0:.2f}s")
+            
+            # 2) Criação de crossfade de áudio (sem cortes)
+            print("[info] Criando crossfade de áudio (sem cortes)...")
+            t0 = time.time()
+            
+            # Lista todos os arquivos de áudio sincronizados
+            audio_files = []
+            for idx, audio_path in enumerate(separated_audios):
+                # audio_path já é o caminho completo do cut_sheet
+                if Path(audio_path).exists():
+                    audio_files.append(audio_path)
+            
+            # Cria crossfade de todos os áudios
+            crossfade_output = str(timestamp_dir / "audio_crossfade_final.mp4")
+            if self._create_audio_crossfade(audio_files, crossfade_output):
+                print(f"   ✅ Crossfade criado: {len(audio_files)} áudios mesclados")
+            else:
+                print(f"[warn] Falha ao criar crossfade de áudio")
+                return ProcessingResult(
+                    output_path="",
+                    status="error",
+                    processing_time=time.time() - start_time,
+                    file_size=0,
+                    videos_processed=0,
+                    videos_dropped=0,
+                    error_message="Falha ao criar crossfade de áudio"
+                )
+            
+            print(f"[done] Crossfade de áudio criado")
+            print(f"[timing] criação de crossfade: {time.time()-t0:.2f}s")
+            
+            # 3) Concatenação de vídeos sync
+            print("[info] Concatenando vídeos sync...")
+            t0 = time.time()
+            
+            concat_output = str(timestamp_dir / "video_concat_final.mp4")
+            if self._create_video_concat(sync_videos, concat_output):
+                print(f"   ✅ Concatenação criada: {len(sync_videos)} vídeos mesclados")
+            else:
+                print(f"[warn] Falha ao concatenar vídeos")
+                return ProcessingResult(
+                    output_path="",
+                    status="error",
+                    processing_time=time.time() - start_time,
+                    file_size=0,
+                    videos_processed=0,
+                    videos_dropped=0,
+                    error_message="Falha ao concatenar vídeos"
+                )
+            
+            print(f"[done] Concatenação de vídeos criada")
+            print(f"[timing] concatenação de vídeos: {time.time()-t0:.2f}s")
+            
+            # 4) Mesclagem final (áudio + vídeo)
+            print("[info] Mesclando áudio e vídeo finais...")
+            t0 = time.time()
+            
+            final_output = str(timestamp_dir / "final_video_with_audio.mp4")
+            if self._merge_audio_video_final(concat_output, crossfade_output, final_output):
+                print(f"   ✅ Mesclagem final criada: vídeo + áudio sincronizados")
+            else:
+                print(f"[warn] Falha na mesclagem final")
+                return ProcessingResult(
+                    output_path="",
+                    status="error",
+                    processing_time=time.time() - start_time,
+                    file_size=0,
+                    videos_processed=0,
+                    videos_dropped=0,
+                    error_message="Falha na mesclagem final"
+                )
+            
+            print(f"[done] Mesclagem final criada")
+            print(f"[timing] mesclagem final: {time.time()-t0:.2f}s")
+            
+            # 5) Limpeza de arquivos desnecessários
+            print("[info] Limpando arquivos desnecessários...")
+            t0 = time.time()
+            cleaned_count = 0
+            
+            for video_path in separated_videos:
+                video_file = Path(video_path)
+                if "_sync" in video_file.name:
+                    # Remove arquivo original se existe sync
+                    original_file = timestamp_dir / video_file.name.replace("_sync.mp4", ".mp4")
+                    if original_file.exists():
+                        original_file.unlink()
+                        cleaned_count += 1
+                else:
+                    # Remove arquivo sync se existe original
+                    sync_file = timestamp_dir / video_file.name.replace(".mp4", "_sync.mp4")
+                    if sync_file.exists():
+                        sync_file.unlink()
+                        cleaned_count += 1
+            
+            for audio_path in separated_audios:
+                audio_file = Path(audio_path)
+                if "_sync" in audio_file.name:
+                    # Remove arquivo original se existe sync
+                    original_file = timestamp_dir / audio_file.name.replace("_sync.mp4", ".mp4")
+                    if original_file.exists():
+                        original_file.unlink()
+                        cleaned_count += 1
+                else:
+                    # Remove arquivo sync se existe original
+                    sync_file = timestamp_dir / audio_file.name.replace(".mp4", "_sync.mp4")
+                    if sync_file.exists():
+                        sync_file.unlink()
+                        cleaned_count += 1
+            
+            print(f"[done] {cleaned_count} arquivos desnecessários removidos")
+            print(f"[timing] limpeza: {time.time()-t0:.2f}s")
+            
+            # Atualiza cut_sheet
+            cut_sheet.update({
+                "sync_videos": sync_videos,
+                "crossfade_audio": crossfade_output,
+                "concat_video": concat_output,
+                "final_video": final_output,
+                "step": 2,
+                "status": "completed"
+            })
+            
+            # Salva cut_sheet atualizado
+            status_dir = Path("status")
+            with open(status_dir / "cut_sheet.json", "w", encoding="utf-8") as f:
+                json.dump(cut_sheet, f, ensure_ascii=False, indent=2)
+            
+            processing_time = time.time() - start_time
+            print(f"[timing] total etapa 2: {processing_time:.2f}s")
+            self._log_space("(após cortes e separação)")
+            
+            return ProcessingResult(
+                output_path=str(timestamp_dir),
+                status="completed",
+                processing_time=processing_time,
+                file_size=0,
+                videos_processed=len(sync_videos),
+                videos_dropped=len(separated_videos) - len(sync_videos)
+            )
+            
+        except Exception as e:
+            return ProcessingResult(
+                output_path="",
+                status="error",
+                processing_time=0.0,
+                file_size=0,
+                videos_processed=0,
+                videos_dropped=0,
+                error_message=f"Erro na etapa 2: {str(e)}"
+            )
     
     def _mix_audio_from_trimmed(self, trimmed_audios: List[str], out_path: str) -> bool:
         """Mistura áudios com crossfade."""
@@ -368,7 +730,7 @@ class Etapa7(BaseEtapa):
                 json.dump(cut_sheet, f, ensure_ascii=False, indent=2)
             
             # 2) Separação de vídeos (copy, -an)
-            print("[info] Separando VÍDEOS (copy, -an)...")
+            print("[info] Separando VÍDEOS (copy, -an, sem re-encoding)...")
             t0 = time.time()
             separated_videos = []
             
@@ -397,13 +759,13 @@ class Etapa7(BaseEtapa):
             print(f"[timing] separação de vídeos: {time.time()-t0:.2f}s")
             
             # 3) Separação de áudios
-            print("[info] Separando ÁUDIOS...")
+            print("[info] Separando ÁUDIOS (copy, -vn, sem re-encoding)...")
             t0 = time.time()
             separated_audios = []
             
             for idx, f in enumerate(files):
                 cut = cuts[idx]
-                audio_dst = str(timestamp_dir / f"audio_{idx:03d}_{Path(f).stem}.m4a")
+                audio_dst = str(timestamp_dir / f"audio_{idx:03d}_{Path(f).stem}.mp4")
                 ok = self._make_audio_trim_copy(f, cut, audio_dst)
                 
                 if not ok:
@@ -422,12 +784,63 @@ class Etapa7(BaseEtapa):
             
             print(f"[done] {len(separated_audios)} áudios separados em: {timestamp_dir}")
             print(f"[timing] separação de áudios: {time.time()-t0:.2f}s")
+            
+            # 4) Sincronização de durações (vídeo e áudio exatamente iguais)
+            print("[info] Sincronizando durações (vídeo = áudio)...")
+            t0 = time.time()
+            synchronized_videos = []
+            synchronized_audios = []
+            
+            for idx, (video_path, audio_path) in enumerate(zip(separated_videos, separated_audios)):
+                video_file = Path(video_path)
+                audio_file = Path(audio_path)
+                
+                # Obtém durações
+                video_duration = get_video_duration(str(video_file))
+                audio_duration = self._get_audio_duration(str(audio_file))
+                
+                if not video_duration or not audio_duration:
+                    print(f"[warn] Não foi possível obter durações para {video_file.name}")
+                    synchronized_videos.append(video_path)
+                    synchronized_audios.append(audio_path)
+                    continue
+                
+                # Determina qual é menor e ajusta o outro
+                if abs(video_duration - audio_duration) < 0.001:  # Já são iguais
+                    print(f"   ✅ {video_file.name}: Já sincronizado ({video_duration:.3f}s)")
+                    synchronized_videos.append(video_path)
+                    synchronized_audios.append(audio_path)
+                elif video_duration > audio_duration:  # Vídeo maior, corta vídeo
+                    print(f"   🔵 {video_file.name}: Cortando vídeo ({video_duration:.3f}s → {audio_duration:.3f}s)")
+                    new_video_path = str(timestamp_dir / f"video_{idx:03d}_{Path(files[idx]).stem}_sync.mp4")
+                    ok = self._trim_video_to_duration(video_path, audio_duration, new_video_path)
+                    if ok:
+                        synchronized_videos.append(new_video_path)
+                        synchronized_audios.append(audio_path)
+                    else:
+                        print(f"[warn] Falha ao sincronizar vídeo {video_file.name}")
+                        synchronized_videos.append(video_path)
+                        synchronized_audios.append(audio_path)
+                else:  # Áudio maior, corta áudio
+                    print(f"   🔴 {audio_file.name}: Cortando áudio ({audio_duration:.3f}s → {video_duration:.3f}s)")
+                    new_audio_path = str(timestamp_dir / f"audio_{idx:03d}_{Path(files[idx]).stem}_sync.mp4")
+                    ok = self._trim_audio_to_duration(audio_path, video_duration, new_audio_path)
+                    if ok:
+                        synchronized_videos.append(video_path)
+                        synchronized_audios.append(new_audio_path)
+                    else:
+                        print(f"[warn] Falha ao sincronizar áudio {audio_file.name}")
+                        synchronized_videos.append(video_path)
+                        synchronized_audios.append(audio_path)
+            
+            print(f"[done] {len(synchronized_videos)} pares sincronizados")
+            print(f"[timing] sincronização: {time.time()-t0:.2f}s")
             print(f"[info] Diretório de trabalho: {timestamp_dir}")
             
-            # Atualiza cut sheet com arquivos separados
+            # Atualiza cut sheet com arquivos sincronizados
             cut_sheet.update({
-                "separated_videos": separated_videos,
-                "separated_audios": separated_audios,
+                "separated_videos": synchronized_videos,
+                "separated_audios": synchronized_audios,
                 "step": 1,
                 "status": "completed"
             })
@@ -463,9 +876,10 @@ class Etapa7(BaseEtapa):
             )
     
     def execute(self) -> bool:
-        """Executa a etapa 7 - Etapa 1: Separação de áudios e vídeos."""
+        """Executa a etapa 7 - Modo Audio-Crossfade."""
         print("🎬 Etapa 7 - Modo Audio-Crossfade")
         print("   Etapa 1: Separação de áudios e vídeos")
+        print("   Etapa 2: Cortes e separação de áudios em 3 partes")
         print()
         
         # Verifica dependências
@@ -487,31 +901,51 @@ class Etapa7(BaseEtapa):
         output_dir.mkdir(exist_ok=True)
         
         # Processa vídeos - Etapa 1: Separação
-        result = self._process_audio_crossfade_step1(video_files, output_dir)
+        result1 = self._process_audio_crossfade_step1(video_files, output_dir)
+        
+        if result1.status != "completed":
+            self.print_error(f"Falha na Etapa 1: {result1.error_message}")
+            return False
+        
+        print("✅ Etapa 1 concluída com sucesso")
+        print()
+        
+        # Processa vídeos - Etapa 2: Cortes e separação
+        result2 = self._process_audio_crossfade_step2(video_files, output_dir)
+        
+        if result2.status != "completed":
+            self.print_error(f"Falha na Etapa 2: {result2.error_message}")
+            return False
         
         # Salva status
         status.update({
-            "audio_crossfade_step1_available": result.status == "completed",
+            "audio_crossfade_step1_available": result1.status == "completed",
             "audio_crossfade_step1_implemented": True,
             "audio_crossfade_step1_data": {
-                "output_dir": result.output_path,
-                "status": result.status,
-                "processing_time": result.processing_time,
-                "videos_processed": result.videos_processed,
-                "videos_dropped": result.videos_dropped,
-                "error": result.error_message
+                "output_dir": result1.output_path,
+                "status": result1.status,
+                "processing_time": result1.processing_time,
+                "videos_processed": result1.videos_processed,
+                "videos_dropped": result1.videos_dropped,
+                "error": result1.error_message
+            },
+            "audio_crossfade_step2_available": result2.status == "completed",
+            "audio_crossfade_step2_implemented": True,
+            "audio_crossfade_step2_data": {
+                "output_dir": result2.output_path,
+                "status": result2.status,
+                "processing_time": result2.processing_time,
+                "videos_processed": result2.videos_processed,
+                "videos_dropped": result2.videos_dropped,
+                "error": result2.error_message
             }
         })
         self.save_status(status)
         
-        if result.status == "completed":
-            self.print_success("Etapa 1 concluída com sucesso - Áudios e vídeos separados")
-            print(f"   Diretório de trabalho: {result.output_path}")
-            print(f"   Vídeos processados: {result.videos_processed}")
-            print(f"   Vídeos descartados: {result.videos_dropped}")
-            print(f"   Estrutura: temp/(timestamp)/")
-            print(f"   Arquivos temporários mantidos para acompanhamento")
-            return True
-        else:
-            self.print_error(f"Falha na Etapa 1: {result.error_message}")
-            return False
+        self.print_success("Etapa 7 concluída com sucesso!")
+        print(f"   Diretório de trabalho: {result2.output_path}")
+        print(f"   Vídeos processados: {result2.videos_processed}")
+        print(f"   Vídeos descartados: {result2.videos_dropped}")
+        print(f"   Estrutura: temp/(timestamp)/")
+        print(f"   Arquivos temporários mantidos para acompanhamento")
+        return True

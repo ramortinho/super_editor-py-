@@ -81,9 +81,9 @@ def main():
     parser.add_argument("--model", type=str, default="large-v3",
                        choices=["tiny", "base", "small", "medium", "large", "large-v2", "large-v3"],
                        help="Modelo Whisper para transcrição (padrão: large-v3)")
-    parser.add_argument("--mode", type=str, default="concat",
-                       choices=["concat", "crossfade-simples", "audio-v-fade", "audio-crossfade"],
-                       help="Modo de execução da etapa 7 (padrão: concat)")
+    parser.add_argument("--mode", type=str, default="audio-crossfade",
+                       choices=["audio-crossfade"],
+                       help="Modo de execução da etapa 7 (padrão: audio-crossfade)")
     
     args = parser.parse_args()
     

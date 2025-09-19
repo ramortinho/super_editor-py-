@@ -24,6 +24,7 @@ from etapas.etapa3 import Etapa3
 from etapas.etapa4 import Etapa4
 from etapas.etapa5 import Etapa5
 from etapas.etapa7 import Etapa7
+from etapas.etapa7b import Etapa7B
 from etapas.etapa8 import Etapa8
 from etapas.etapa8b import Etapa8B
 from etapas.etapa8c import Etapa8C
@@ -105,6 +106,7 @@ def main():
     manager.register_etapa(Etapa5(model_size=args.model))
     # Etapa 6 foi removida (normalização)
     manager.register_etapa(Etapa7(mode=args.mode, max_videos=args.max_videos, keep_temp_files=args.keep_temp))
+    manager.register_etapa(Etapa7B(max_videos=args.max_videos, keep_temp_files=args.keep_temp))
     manager.register_etapa(Etapa8())
     manager.register_etapa(Etapa8B())
     manager.register_etapa(Etapa8C())

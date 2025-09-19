@@ -84,6 +84,10 @@ def main():
     parser.add_argument("--mode", type=str, default="audio-crossfade",
                        choices=["audio-crossfade"],
                        help="Modo de execução da etapa 7 (padrão: audio-crossfade)")
+    parser.add_argument("--max-videos", type=int, default=0,
+                       help="Limite de vídeos para processar (0 = todos, padrão: 0)")
+    parser.add_argument("--keep-temp", action="store_true",
+                       help="Manter arquivos temporários após processamento")
     
     args = parser.parse_args()
     
@@ -100,7 +104,7 @@ def main():
     manager.register_etapa(Etapa4())
     manager.register_etapa(Etapa5(model_size=args.model))
     # Etapa 6 foi removida (normalização)
-    manager.register_etapa(Etapa7(mode=args.mode))
+    manager.register_etapa(Etapa7(mode=args.mode, max_videos=args.max_videos, keep_temp_files=args.keep_temp))
     manager.register_etapa(Etapa8())
     manager.register_etapa(Etapa8B())
     manager.register_etapa(Etapa8C())

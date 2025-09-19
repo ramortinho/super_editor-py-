@@ -40,6 +40,8 @@ class CrossfadeConfig:
     audio_ch: int = 2
     audio_br: str = "192k"
     window_seconds: float = 6.0
+    max_videos: int = 0  # 0 = todos os vídeos
+    keep_temp_files: bool = False  # False = remove arquivos temporários
 
 @dataclass
 class ProcessingResult:
@@ -55,14 +57,14 @@ class ProcessingResult:
 class Etapa7(BaseEtapa):
     """Etapa 7: Turbo com Crossfade de Áudio."""
     
-    def __init__(self, mode: str = "concat"):
+    def __init__(self, mode: str = "audio-crossfade", max_videos: int = 0, keep_temp_files: bool = False):
         super().__init__(
             etapa_id=7,
             nome="Turbo com Crossfade de Áudio",
             descricao="Processamento otimizado com crossfade de áudio e filtro por mesma resolução"
         )
         self.mode = ProcessingMode(mode)
-        self.config = CrossfadeConfig()
+        self.config = CrossfadeConfig(max_videos=max_videos, keep_temp_files=keep_temp_files)
         self.space_margin_gb = 3.0
     
     def _check_dependencies(self) -> bool:
@@ -395,6 +397,36 @@ class Etapa7(BaseEtapa):
         
         return code == 0
     
+    def _cleanup_and_save_final(self, temp_dir: Path, final_video_path: str) -> bool:
+        """Limpa arquivos temporários e salva arquivo final na pasta turbo."""
+        try:
+            # Cria diretório turbo se não existir
+            turbo_dir = Path("workspace/outputs/turbo")
+            turbo_dir.mkdir(parents=True, exist_ok=True)
+            
+            # Copia arquivo final para pasta turbo
+            final_name = Path(final_video_path).name
+            turbo_final_path = turbo_dir / final_name
+            safe_remove(turbo_final_path)
+            
+            import shutil
+            shutil.copy2(final_video_path, turbo_final_path)
+            print(f"   ✅ Arquivo final salvo: {turbo_final_path}")
+            
+            # Remove arquivos temporários se configurado
+            if not self.config.keep_temp_files:
+                print("[info] Removendo arquivos temporários...")
+                shutil.rmtree(temp_dir)
+                print(f"   ✅ Diretório temporário removido: {temp_dir}")
+            else:
+                print(f"[info] Mantendo arquivos temporários em: {temp_dir}")
+            
+            return True
+            
+        except Exception as e:
+            print(f"[warn] Erro na limpeza: {e}")
+            return False
+    
     def _process_audio_crossfade_step2(self, video_files: List[Dict], output_dir: Path) -> ProcessingResult:
         """Etapa 2: Cortes de vídeo e separação de áudios em 3 partes."""
         start_time = time.time()
@@ -457,7 +489,7 @@ class Etapa7(BaseEtapa):
                 print(f"   ✅ {video_file.name}: Usado diretamente")
             
             print(f"[done] {len(sync_videos)} vídeos sync utilizados")
-            print(f"[timing] preparação de vídeos: {time.time()-t0:.2f}s")
+            print(f"[timing] preparação de vídeos: {format_seconds(time.time()-t0)}")
             
             # 2) Criação de crossfade de áudio (sem cortes)
             print("[info] Criando crossfade de áudio (sem cortes)...")
@@ -487,7 +519,7 @@ class Etapa7(BaseEtapa):
                 )
             
             print(f"[done] Crossfade de áudio criado")
-            print(f"[timing] criação de crossfade: {time.time()-t0:.2f}s")
+            print(f"[timing] criação de crossfade: {format_seconds(time.time()-t0)}")
             
             # 3) Concatenação de vídeos sync
             print("[info] Concatenando vídeos sync...")
@@ -509,7 +541,7 @@ class Etapa7(BaseEtapa):
                 )
             
             print(f"[done] Concatenação de vídeos criada")
-            print(f"[timing] concatenação de vídeos: {time.time()-t0:.2f}s")
+            print(f"[timing] concatenação de vídeos: {format_seconds(time.time()-t0)}")
             
             # 4) Mesclagem final (áudio + vídeo)
             print("[info] Mesclando áudio e vídeo finais...")
@@ -531,7 +563,7 @@ class Etapa7(BaseEtapa):
                 )
             
             print(f"[done] Mesclagem final criada")
-            print(f"[timing] mesclagem final: {time.time()-t0:.2f}s")
+            print(f"[timing] mesclagem final: {format_seconds(time.time()-t0)}")
             
             # 5) Limpeza de arquivos desnecessários
             print("[info] Limpando arquivos desnecessários...")
@@ -569,7 +601,7 @@ class Etapa7(BaseEtapa):
                         cleaned_count += 1
             
             print(f"[done] {cleaned_count} arquivos desnecessários removidos")
-            print(f"[timing] limpeza: {time.time()-t0:.2f}s")
+            print(f"[timing] limpeza: {format_seconds(time.time()-t0)}")
             
             # Atualiza cut_sheet
             cut_sheet.update({
@@ -586,8 +618,19 @@ class Etapa7(BaseEtapa):
             with open(status_dir / "cut_sheet.json", "w", encoding="utf-8") as f:
                 json.dump(cut_sheet, f, ensure_ascii=False, indent=2)
             
+            # Limpeza e salvamento final
+            print("[info] Finalizando processamento...")
+            t0 = time.time()
+            
+            if self._cleanup_and_save_final(timestamp_dir, final_output):
+                print(f"[done] Processamento finalizado com sucesso")
+            else:
+                print(f"[warn] Problemas na finalização, mas processamento concluído")
+            
+            print(f"[timing] finalização: {format_seconds(time.time()-t0)}")
+            
             processing_time = time.time() - start_time
-            print(f"[timing] total etapa 2: {processing_time:.2f}s")
+            print(f"[timing] total etapa 2: {format_seconds(processing_time)}")
             self._log_space("(após cortes e separação)")
             
             return ProcessingResult(
@@ -671,6 +714,11 @@ class Etapa7(BaseEtapa):
             # Converte para lista de paths
             files = [v["path"] for v in video_files]
             
+            # Aplica limite de vídeos se configurado
+            if self.config.max_videos > 0 and len(files) > self.config.max_videos:
+                files = files[:self.config.max_videos]
+                print(f"[info] Limitando processamento a {len(files)} vídeos")
+            
             # Aplica filtro por resolução
             files, dropped = self._same_res_subset(files)
             
@@ -706,7 +754,7 @@ class Etapa7(BaseEtapa):
                     c = 0.0
                 cuts.append(round(float(c), 3))
                 print(f"  Corte no início de {Path(files[i]).name}: {cuts[-1]}s")
-            print(f"[timing] planejamento: {time.time()-t0:.2f}s")
+            print(f"[timing] planejamento: {format_seconds(time.time()-t0)}")
             
             # Salva cut sheet
             cut_sheet = {
@@ -756,7 +804,7 @@ class Etapa7(BaseEtapa):
                 separated_videos.append(video_dst)
             
             print(f"[done] {len(separated_videos)} vídeos separados em: {timestamp_dir}")
-            print(f"[timing] separação de vídeos: {time.time()-t0:.2f}s")
+            print(f"[timing] separação de vídeos: {format_seconds(time.time()-t0)}")
             
             # 3) Separação de áudios
             print("[info] Separando ÁUDIOS (copy, -vn, sem re-encoding)...")
@@ -783,7 +831,7 @@ class Etapa7(BaseEtapa):
                 separated_audios.append(audio_dst)
             
             print(f"[done] {len(separated_audios)} áudios separados em: {timestamp_dir}")
-            print(f"[timing] separação de áudios: {time.time()-t0:.2f}s")
+            print(f"[timing] separação de áudios: {format_seconds(time.time()-t0)}")
             
             # 4) Sincronização de durações (vídeo e áudio exatamente iguais)
             print("[info] Sincronizando durações (vídeo = áudio)...")
@@ -834,7 +882,7 @@ class Etapa7(BaseEtapa):
                         synchronized_audios.append(audio_path)
             
             print(f"[done] {len(synchronized_videos)} pares sincronizados")
-            print(f"[timing] sincronização: {time.time()-t0:.2f}s")
+            print(f"[timing] sincronização: {format_seconds(time.time()-t0)}")
             print(f"[info] Diretório de trabalho: {timestamp_dir}")
             
             # Atualiza cut sheet com arquivos sincronizados
@@ -850,7 +898,7 @@ class Etapa7(BaseEtapa):
                 json.dump(cut_sheet, f, ensure_ascii=False, indent=2)
             
             processing_time = time.time() - start_time
-            print(f"[timing] total etapa 1: {processing_time:.2f}s")
+            print(f"[timing] total etapa 1: {format_seconds(processing_time)}")
             self._log_space("(após separação)")
             
             return ProcessingResult(

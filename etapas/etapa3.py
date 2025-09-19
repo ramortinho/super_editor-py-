@@ -88,7 +88,7 @@ class Etapa3(BaseEtapa):
     """Etapa 3: Configuração de Utilitários."""
     
     # Configurações
-    TEST_LIMIT = 10
+    TEST_LIMIT = 0  # 0 = todos os vídeos
     MIN_DURATION = 1.0  # segundos
     MAX_DURATION = 3600.0  # 1 hora
     SUPPORTED_FORMATS = {'.mp4', '.mov', '.m4v', '.mkv', '.avi', '.wmv', '.flv', '.webm'}
@@ -150,7 +150,7 @@ class Etapa3(BaseEtapa):
         all_videos = [self._validate_video(video_data) for video_data in all_video_data]
         
         # Aplica limitação para testes
-        test_mode = len(all_videos) > self.TEST_LIMIT
+        test_mode = self.TEST_LIMIT > 0 and len(all_videos) > self.TEST_LIMIT
         if test_mode:
             print(f"⚠️ Modo teste: limitando a {self.TEST_LIMIT} vídeos para análise mais rápida")
             videos = all_videos[:self.TEST_LIMIT]

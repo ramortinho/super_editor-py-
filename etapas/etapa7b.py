@@ -80,20 +80,28 @@ class Etapa7B(BaseEtapa):
         
         # Conta resoluções
         res_count = Counter(resolutions)
-        most_common_res = res_count.most_common(1)[0][0]
         
-        # Filtra arquivos com a resolução mais comum
+        # Prioriza resolução mais alta (4K) em vez da mais comum
+        if "3840x2160" in res_count:
+            target_res = "3840x2160"
+        elif "1920x1080" in res_count:
+            target_res = "1920x1080"
+        else:
+            # Fallback para a mais comum
+            target_res = res_count.most_common(1)[0][0]
+        
+        # Filtra arquivos com a resolução alvo
         filtered_files = []
         dropped_files = []
         
         for i, (file_path, res) in enumerate(zip(files, resolutions)):
-            if res == most_common_res:
+            if res == target_res:
                 filtered_files.append(file_path)
             else:
                 dropped_files.append(Path(file_path).name)
         
         if dropped_files:
-            print(f"[filter] mantendo resolução {most_common_res} — descartados {len(dropped_files)} arquivo(s):")
+            print(f"[filter] mantendo resolução {target_res} — descartados {len(dropped_files)} arquivo(s):")
             for dropped in dropped_files:
                 print(f"  - {dropped}")
         
@@ -120,6 +128,7 @@ class Etapa7B(BaseEtapa):
                 for video_file in video_files:
                     abs_path = Path(video_file).resolve()
                     f.write(f"file '{abs_path}'\n")
+            
             
             cmd = [
                 "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", list_file,
@@ -237,7 +246,7 @@ class Etapa7B(BaseEtapa):
             print("[info] Criando crossfade direto de vídeos...")
             t0 = time.time()
             
-            final_output = str(timestamp_dir / "final_video_crossfade.mp4")
+            final_output = str(timestamp_dir / f"{timestamp}_final_video_crossfade.mp4")
             if self._create_video_crossfade(files, final_output):
                 print(f"   ✅ Crossfade criado: {len(files)} vídeos mesclados")
             else:

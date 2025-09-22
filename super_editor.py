@@ -24,7 +24,6 @@ from etapas.etapa3 import Etapa3
 from etapas.etapa4 import Etapa4
 from etapas.etapa5 import Etapa5
 from etapas.etapa7 import Etapa7
-from etapas.etapa7b import Etapa7B
 from etapas.etapa8 import Etapa8
 from etapas.etapa8b import Etapa8B
 from etapas.etapa8c import Etapa8C
@@ -82,9 +81,9 @@ def main():
     parser.add_argument("--model", type=str, default="large-v3",
                        choices=["tiny", "base", "small", "medium", "large", "large-v2", "large-v3"],
                        help="Modelo Whisper para transcrição (padrão: large-v3)")
-    parser.add_argument("--mode", type=str, default="audio-crossfade",
-                       choices=["audio-crossfade"],
-                       help="Modo de execução da etapa 7 (padrão: audio-crossfade)")
+    parser.add_argument("--mode", type=str, default="ultra-simple",
+                       choices=["ultra-simple", "crossfade-audio", "concat-only"],
+                       help="Modo de execução da etapa 7 (padrão: ultra-simple)")
     parser.add_argument("--max-videos", type=int, default=0,
                        help="Limite de vídeos para processar (0 = todos, padrão: 0)")
     parser.add_argument("--keep-temp", action="store_true",
@@ -106,7 +105,6 @@ def main():
     manager.register_etapa(Etapa5(model_size=args.model))
     # Etapa 6 foi removida (normalização)
     manager.register_etapa(Etapa7(mode=args.mode, max_videos=args.max_videos, keep_temp_files=args.keep_temp))
-    manager.register_etapa(Etapa7B(max_videos=args.max_videos, keep_temp_files=args.keep_temp))
     manager.register_etapa(Etapa8())
     manager.register_etapa(Etapa8B())
     manager.register_etapa(Etapa8C())
